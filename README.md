@@ -1,5 +1,11 @@
 # Ajeya architectural systems
 
+## Coastal hero
+
+The hero uses the supplied coastal-home render and a locally hosted 6.3 MB GLB exported from the supplied V7 Blender source. The visual direction follows `Khetan's Ui.mp4`: oversized lettering, a coastal house composition, rounded navigation and floating controls. The Three.js viewer is adapted from the supplied `Web_Component/src/three-coastal-viewer.js`.
+
+The render appears immediately; Three.js and the model load only when the visitor selects **Explore the home in 3D**. The viewer supports orbiting, architecture/detail camera transitions, illustrative black/bronze finishes and a return to the coastal render. Browser rendering approximates the Blender materials. Reduced motion is respected, and GPU resources are disposed when the view closes. The original Blender source is unchanged.
+
 A responsive Next.js website based on the supplied 20-page Ajeya catalogue. Includes an animated hero, product filters, original technical specification dialogs, FAQ accordion, catalogue download and email enquiry links.
 
 ## Run

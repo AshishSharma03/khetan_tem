@@ -3,9 +3,7 @@ test('desktop collection, specifications, navigation and catalogue work', async 
   const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('A better frame');
-  await page.getByRole('button', { name: 'Next slide', exact: true }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Less between you');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Ajeya — a better frame of living');
   await page.getByRole('button', { name: 'Sliding', exact: true }).click();
   await expect(page.locator('.product-card')).toHaveCount(2);
   await page.locator('.product-card').first().click();
@@ -24,6 +22,22 @@ test('desktop collection, specifications, navigation and catalogue work', async 
   await page.waitForTimeout(1000);
   await page.screenshot({ path: 'reference/desktop.png', fullPage: true });
   expect(errors).toEqual([]);
+});
+test('coastal 3D model loads and its camera and finish controls work', async ({ page }) => {
+  test.setTimeout(90000);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Explore the home in 3D' }).click();
+  const viewer = page.locator('coastal-home-viewer');
+  await expect(viewer).toHaveAttribute('data-renderer', 'threejs', { timeout: 60000 });
+  await page.getByRole('button', { name: 'Aluminium detail', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Aluminium detail', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Bronze', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Bronze', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Architecture', exact: true }).click();
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: 'reference/coastal-3d.png' });
+  await page.getByRole('button', { name: 'Close 3D view' }).click();
+  await expect(viewer).toHaveCount(0);
 });
 test('mobile navigation, layout and reduced motion work', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
