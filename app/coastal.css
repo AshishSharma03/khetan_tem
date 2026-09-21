@@ -1,5 +1,5 @@
 /* Coastal architecture hero, adapted from the supplied video and V7 model. */
-body:has(.coastal-hero) header{background:#a4b4b9;height:90px}
+body:has(.coastal-hero) header{background:transparent;height:90px}
 body:has(.coastal-hero) .header-inner{padding:0 4%;max-width:none}
 body:has(.coastal-hero) header .brand .original-logo{height:70px}
 body:has(.coastal-hero) .nav{background:#ffffff14;border:1px solid #ffffff30;padding:7px;border-radius:40px;gap:4px}

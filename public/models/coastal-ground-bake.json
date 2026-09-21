@@ -1,0 +1,14 @@
+{
+  "source": "Ajeya_Sunny_Local.blend",
+  "object": "Beach | continuous sand with captured footprint relief",
+  "bake": "Cycles diffuse direct indirect color",
+  "samples": 128,
+  "atlas": [
+    2048,
+    2048
+  ],
+  "denoise": "OIDN albedo guided",
+  "seconds": 49.0,
+  "optimized_bytes": 1435668,
+  "optimized_sha256": "0646946720242e9902a8f6fb08336b82f8133e2db0b0ecd013e71be8acdd3623"
+}

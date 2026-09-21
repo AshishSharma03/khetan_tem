@@ -1,0 +1,96 @@
+.coastal-journey{--journey:0;--intro-opacity:1;--detail-opacity:0;position:relative;height:320svh;background:#b5ced6;color:white}
+.coastal-journey .coastal-hero{position:sticky;top:0;height:100svh;min-height:600px;max-height:none;overflow:hidden}
+.coastal-journey .coastal-sky{background:linear-gradient(180deg,#a4bcc8 0%,#bdd9e5 32%,#e1ecdf 67%,#91bdc3 100%)}
+body:has(.coastal-journey) header{background:transparent}
+.coastal-live,.coastal-fallback{position:absolute;inset:0;z-index:2;pointer-events:none}
+.coastal-live{opacity:0;transition:opacity 1.2s ease}
+.coastal-live coastal-home-viewer{display:block;width:100%;height:100%}
+.scene-ready .coastal-live{opacity:1}.scene-ready .coastal-fallback{opacity:0}
+.coastal-fallback{transition:opacity 1.2s ease;mask-image:linear-gradient(transparent,#000 30%)}
+.coastal-fallback img{object-position:center;object-fit:cover}
+.scene-failed .coastal-live{opacity:0}.scene-failed .coastal-fallback{opacity:1}
+.coastal-journey .coastal-wordmark{top:10%;left:4%;right:4%;width:92%;height:25vw;margin:0;transform:none;animation:none;opacity:var(--intro-opacity);font-size:clamp(90px,20vw,340px);letter-spacing:-.06em;line-height:.9;text-align:center;font-weight:700;z-index:1}
+.coastal-journey .coastal-wordmark>span{display:block;position:absolute;inset:0;font:inherit;letter-spacing:inherit;transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1.2s ease;will-change:transform,opacity}
+.coastal-wordmark .word-khetan{font-size:.78em!important;opacity:1;transform:translateY(0);filter:blur(0)}
+.coastal-wordmark .word-ajeya{opacity:0;transform:translateY(55px);filter:blur(12px)}
+.coastal-wordmark.brand-revealed .word-khetan{opacity:0;transform:translateY(-65px);filter:blur(12px)}
+.coastal-wordmark.brand-revealed .word-ajeya{opacity:1;transform:translateY(0);filter:blur(0)}
+.coastal-journey .coastal-intro,.coastal-journey .coastal-caption,.coastal-journey .coastal-project{opacity:var(--intro-opacity);animation:none}
+.coastal-journey[data-phase=detail] .coastal-project{visibility:hidden;pointer-events:none}
+.coastal-journey .coastal-vignette{background:linear-gradient(0deg,#142e3880,transparent 40%);z-index:3}
+.coastal-journey .coastal-caption{bottom:135px}.coastal-journey .coastal-project{bottom:140px}
+.coastal-loading{position:absolute;bottom:95px;left:50%;transform:translateX(-50%);z-index:5;font-size:10px;letter-spacing:1px;padding:9px 14px;border-radius:30px;background:#24444480;backdrop-filter:blur(10px);white-space:nowrap}
+.coastal-journey .coastal-bottom{z-index:5}
+.ambient-toggle{display:flex;align-items:center;gap:10px;border:1px solid #ffffff55;border-radius:30px;background:#173c4240;color:white;padding:12px 15px;font-size:8px;letter-spacing:1px;backdrop-filter:blur(12px)}
+.ambient-toggle:hover{background:#173c4275}
+.journey-indicator{display:flex;gap:14px;align-items:center;font-size:9px;letter-spacing:1px}.journey-indicator>div{width:110px;height:1px;background:#ffffff40;position:relative}.journey-indicator i{position:absolute;inset:0;transform:scaleX(var(--journey));transform-origin:left;background:white}
+.scroll-detail{display:none}.coastal-journey[data-phase=detail] .scroll-detail{display:inline}.coastal-journey[data-phase=detail] .scroll-coast{display:none}
+.aluminium-story{position:absolute;left:5%;top:28%;z-index:4;padding:30px;max-width:440px;border:1px solid #ffffff40;border-radius:20px;background:#1d393e87;backdrop-filter:blur(18px);opacity:var(--detail-opacity);transform:translateY(calc((1 - var(--detail-opacity))*20px));pointer-events:none}
+.coastal-journey[data-phase=detail] .aluminium-story{pointer-events:auto}
+.detail-kicker{font-size:9px;letter-spacing:2px;color:#d8eabc}.aluminium-story h2{font-size:44px;letter-spacing:-1.8px;margin-top:25px}.aluminium-story h2 em{color:#e3edcd}.aluminium-story p{font-size:12px;line-height:1.9;margin-top:20px;color:#e7eeee}.aluminium-story>a{display:flex;gap:25px;align-items:center;border-bottom:1px solid #ffffff60;padding:15px 0;margin-top:16px;font-size:12px}
+.detail-material{display:flex;align-items:center;gap:15px;margin-top:27px;font-size:9px;letter-spacing:1px}.detail-material>span{width:35px;height:35px;border-radius:50%;background:linear-gradient(120deg,#101a1c,#73818a,#1c292c);border:1px solid #ffffff50}.detail-material small{display:inline-block;margin-top:8px;letter-spacing:0;color:#d2dfdd;font-size:10px}
+.journey-end{position:absolute;bottom:0;height:1px;width:1px}
+@media(max-width:700px){.coastal-journey{height:280svh}.coastal-journey .coastal-hero{height:100svh;min-height:640px;max-height:none}.coastal-journey .coastal-wordmark{top:15%;font-size:23vw;height:26vw;left:3%;right:3%;width:94%}.coastal-wordmark .word-khetan{font-size:.72em!important}.coastal-journey .coastal-caption{bottom:200px}.coastal-journey .coastal-caption h2{font-size:29px}.coastal-journey .coastal-project{bottom:115px;left:6%;right:6%;width:auto;padding:12px 15px}.coastal-journey .coastal-bottom{flex-wrap:nowrap;gap:10px;bottom:22px;padding-top:17px}.journey-indicator{display:none}.coastal-scroll{max-width:180px;font-size:7px;line-height:1.5}.coastal-scroll>span:first-child{flex-shrink:0}.ambient-toggle{font-size:6px;gap:6px;padding:11px 9px;letter-spacing:.5px}.aluminium-story{top:auto;left:6%;right:6%;bottom:105px;padding:22px;max-width:none;border-radius:15px}.aluminium-story h2{font-size:32px;margin-top:15px}.aluminium-story p{font-size:11px;margin-top:12px}.detail-material{display:none}.aluminium-story>a{margin-top:6px;font-size:11px}.coastal-loading{font-size:8px;bottom:92px}}
+@media(prefers-reduced-motion:reduce){.coastal-wordmark>span{transition:none!important;filter:none!important}.coastal-journey .coastal-live,.coastal-journey .coastal-fallback{transition:none}.aluminium-story{transform:none}}
+body:has(.coastal-journey) header{position:sticky;top:0}
+.coastal-journey .coastal-hero{top:90px;height:calc(100svh - 90px);min-height:500px}
+.coastal-scroll>span:not(:first-child){width:auto;height:auto;border:0;border-radius:0;white-space:nowrap}
+.coastal-scroll .scroll-detail{display:none}
+.coastal-journey[data-phase=detail] .scroll-detail{display:inline}
+@media(max-width:700px){.coastal-journey .coastal-hero{top:76px;height:calc(100svh - 76px);min-height:520px}.coastal-scroll>span:not(:first-child){white-space:normal;max-width:130px}}
+.scene-ready .coastal-wordmark{opacity:0}
+.replay-intro{position:absolute;z-index:5;bottom:85px;right:4%;display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:20px;background:#24414970;border:1px solid #ffffff35;color:#fff;font-size:10px;backdrop-filter:blur(12px);opacity:var(--intro-opacity)}
+.coastal-journey[data-phase=detail] .replay-intro{visibility:hidden}
+@media(max-width:700px){.replay-intro{bottom:82px;font-size:8px;padding:6px 9px;right:6%}}
+/* The scene extends behind the navigation, as in the supplied reference. */
+body:has(.coastal-journey) header{position:fixed;inset:0 0 auto;background:transparent;box-shadow:none;transition:background .35s,backdrop-filter .35s}
+body.past-coastal-hero:has(.coastal-journey) header{background:transparent;backdrop-filter:none}
+body:has(.coastal-journey) header{height:90px;background:transparent}
+body:has(.coastal-journey) header .nav:not(.open){background:transparent;border-color:transparent}
+body.past-coastal-hero:has(.coastal-journey) header .nav a,body.past-coastal-hero:has(.coastal-journey) header .header-cta,body.past-coastal-hero:has(.coastal-journey) header .menu-toggle{color:#26494d}
+body.past-coastal-hero:has(.coastal-journey) header .nav.open a{color:white}
+body:has(.coastal-journey) header .brand .original-logo{height:80px;width:auto;filter:none;mix-blend-mode:normal;object-fit:contain}
+.coastal-journey .coastal-hero{top:0;height:100svh;min-height:560px}
+.coastal-journey .coastal-intro{top:125px}
+.coastal-journey .coastal-vignette{background:linear-gradient(180deg,#203c441c,transparent 25%,transparent 60%,#142e3880)}
+@media(max-width:700px){.coastal-journey .coastal-hero{top:0;height:100svh;min-height:600px}.coastal-journey .coastal-intro{top:105px}body:has(.coastal-journey) .nav.open{background:#26494df5}}
+@media(max-width:700px){body:has(.coastal-journey) header{height:76px}body:has(.coastal-journey) header .brand .original-logo{height:64px}body:has(.coastal-journey) .nav.open{top:76px}.coastal-journey .coastal-intro{top:105px}}
+
+/* A subtle white wash preserves the original scene and white typography. */
+.coastal-journey .coastal-vignette{background:radial-gradient(ellipse 260px 155px at 0 0,rgba(255,255,255,.94),rgba(255,255,255,.65) 42%,transparent 100%),radial-gradient(ellipse 170px 110px at 100% 0,#ffffff55,transparent 100%),linear-gradient(90deg,#ffffff50,transparent 5%,transparent 95%,#ffffff50),linear-gradient(180deg,#ffffff30,transparent 9%,transparent 94%,#ffffff55),linear-gradient(180deg,#203c441c,transparent 25%,transparent 60%,#142e3880),linear-gradient(#ffffff0d,#ffffff0d);pointer-events:none}
+@media(max-width:700px){.coastal-journey .coastal-vignette{background:radial-gradient(ellipse 150px 110px at 0 0,#fffffff0,#ffffff90 42%,transparent 100%),linear-gradient(90deg,#ffffff40,transparent 6%,transparent 94%,#ffffff40),linear-gradient(180deg,#ffffff20,transparent 9%,transparent 95%,#ffffff55),linear-gradient(180deg,#203c441c,transparent 25%,transparent 60%,#142e3880),linear-gradient(#ffffff0d,#ffffff0d)}}
+body:has(.coastal-journey) header .brand .original-logo{height:84px}
+footer .brand .original-logo{mix-blend-mode:normal}
+@media(max-width:700px){body:has(.coastal-journey) header .brand .original-logo{height:68px}}
+
+/* Scroll chapters: KHETAN, AJEYA, then the aluminium close-up. */
+.coastal-journey{height:440svh}
+.coastal-journey .coastal-wordmark{top:50%;height:1em;transform:translateY(-50%)}
+body.past-coastal-hero:has(.coastal-journey) header{background:#f8f8f3f5;backdrop-filter:blur(14px);box-shadow:0 1px 0 #183e4010,0 8px 30px #183e4008}
+body.past-coastal-hero:has(.coastal-journey) header .nav a:first-child{background:#087f7d0d}
+body.past-coastal-hero:has(.coastal-journey) header .header-cta{border-color:#26494d30}
+@media(max-width:700px){.coastal-journey{height:400svh}}
+/* A soft glow fades into the hero, without a solid navigation bar. */
+body:has(.coastal-journey):not(.past-coastal-hero) header{background:transparent;backdrop-filter:none;box-shadow:none}
+body:has(.coastal-journey):not(.past-coastal-hero) header::before{content:'';position:absolute;inset:0 0 -65px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.1) 48%,transparent)}
+
+/* Quiet editorial labels: open spacing, no floating white cards. */
+.coastal-journey .coastal-intro{z-index:4;top:128px;left:5%;right:5%;font-size:11px;font-weight:600;line-height:1.85;letter-spacing:1.1px;gap:24px;color:#173d40;text-shadow:0 1px 8px #ffffffb3}
+.coastal-journey .coastal-intro>span{padding:0 0 0 14px;background:none;border:0;border-left:2px solid #087f7d80;border-radius:0;box-shadow:none}
+.coastal-journey .coastal-intro>span:last-child{padding:0 14px 0 0;border-left:0;border-right:2px solid #087f7d80}
+.coastal-journey .coastal-intro i{display:none}
+.coastal-journey .coastal-project{border-radius:12px;background:#294e514d;border-color:#ffffff50;backdrop-filter:blur(12px);transition:background .25s,transform .25s}
+.coastal-journey .coastal-project:hover{background:#294e5180;transform:translateY(-3px)}
+@media(max-width:700px){.coastal-journey .coastal-intro{top:109px;left:6%;right:6%;font-size:9px;letter-spacing:.35px;gap:16px;line-height:1.85}.coastal-journey .coastal-intro>span{padding-left:9px;flex:1}.coastal-journey .coastal-intro>span:last-child{padding-left:0;padding-right:9px}.coastal-journey .coastal-project{border-radius:10px}}
+
+/* Dark edge treatment: a clear centre, softly shaded navigation and corners. */
+.coastal-journey .coastal-vignette{background:linear-gradient(180deg,#00000055,transparent 30%,transparent 58%,#00000080),linear-gradient(90deg,#00000038,transparent 15%,transparent 85%,#00000038);pointer-events:none}
+body:has(.coastal-journey):not(.past-coastal-hero) header::before{background:linear-gradient(180deg,#00000040,#00000015 48%,transparent)}
+.coastal-journey .coastal-intro{color:#f5f7f4;text-shadow:0 1px 8px #00000080}
+.coastal-journey .coastal-intro>span{border-left-color:#ffffff70}
+.coastal-journey .coastal-intro>span:last-child{border-right-color:#ffffff70}
+
+/* Broad corner wash with independent horizontal and vertical fades. */
+body:has(.coastal-journey):not(.past-coastal-hero) header::before{background:linear-gradient(180deg,#00000040,#00000015 48%,transparent)}
+body:has(.coastal-journey):not(.past-coastal-hero) header::after{content:'';position:absolute;left:0;top:0;width:min(620px,55vw);height:175px;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.78) 23%,rgba(255,255,255,.32) 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000c 32%,#0005 65%,transparent 100%)}
+@media(max-width:700px){body:has(.coastal-journey):not(.past-coastal-hero) header::after{width:80vw;height:145px;background:linear-gradient(90deg,#fffffff0,#ffffffa6 27%,#ffffff33 65%,transparent)}}

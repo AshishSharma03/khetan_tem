@@ -3,7 +3,11 @@ test('desktop collection, specifications, navigation and catalogue work', async 
   const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Ajeya — a better frame of living');
+  await expect(page.locator('header')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(page.locator('header .original-logo')).toHaveCSS('filter', 'none');
+  expect(await page.locator('.coastal-hero').evaluate(el=>el.getBoundingClientRect().top)).toBe(0);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('KHETAN AJEYA — a better frame of living');
+
   await page.getByRole('button', { name: 'Sliding', exact: true }).click();
   await expect(page.locator('.product-card')).toHaveCount(2);
   await page.locator('.product-card').first().click();
@@ -17,32 +21,53 @@ test('desktop collection, specifications, navigation and catalogue work', async 
   await expect(page.locator('.product-card')).toHaveCount(6);
   await page.getByRole('button', { name: 'What finishes can I choose from?' }).click();
   await expect(page.locator('#faq-1')).toContainText('anodized');
-  const pdf = await page.request.get('/ajeya-catalogue.pdf'); expect(pdf.status()).toBe(200); expect(pdf.headers()['content-type']).toContain('application/pdf');
+  const catalogue = await page.request.get('/catalogue'); expect(catalogue.status()).toBe(200);
+  await expect(page.locator('a[href*=".pdf"]')).toHaveCount(0);
   await page.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=600){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,80));}window.scrollTo(0,0);});
   await page.waitForTimeout(1000);
   await page.screenshot({ path: 'reference/desktop.png', fullPage: true });
   expect(errors).toEqual([]);
 });
-test('coastal 3D model loads and its camera and finish controls work', async ({ page }) => {
+test('automatic coastal scene, uppercase brand transition, scroll zoom and motion pause work', async ({ page }) => {
   test.setTimeout(90000);
+  await page.addInitScript(()=>document.addEventListener('coastal-ready', event=>{
+    document.body.dataset.initialCoastalBrand=(event.target as HTMLElement).getAttribute('brand')||'';
+  },{once:true}));
   await page.goto('/');
-  await page.getByRole('button', { name: 'Explore the home in 3D' }).click();
+  const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
+  await expect(page.getByRole('button', { name: 'Explore the home in 3D' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Architecture', exact: true })).toHaveCount(0);
+  await expect(page.locator('.word-ajeya')).toHaveText('AJEYA');
   const viewer = page.locator('coastal-home-viewer');
   await expect(viewer).toHaveAttribute('data-renderer', 'threejs', { timeout: 60000 });
-  await page.getByRole('button', { name: 'Aluminium detail', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Aluminium detail', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('button', { name: 'Bronze', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Bronze', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('button', { name: 'Architecture', exact: true }).click();
-  await page.waitForTimeout(1200);
-  await page.screenshot({ path: 'reference/coastal-3d.png' });
-  await page.getByRole('button', { name: 'Close 3D view' }).click();
-  await expect(viewer).toHaveCount(0);
+  await expect(viewer).toHaveAttribute('data-baked', 'cycles');
+  expect(await viewer.evaluate(el=>{
+    const scene=(el as HTMLElement & {house:{traverse:(fn:(o:{isMesh?:boolean;material:any})=>void)=>void}}).house;
+    let bakedAtlas=false;scene.traverse(o=>{if(o.isMesh){const materials=Array.isArray(o.material)?o.material:[o.material];bakedAtlas ||= materials.some(m=>m.name.startsWith('BAKED |')&&(m.map||m.emissiveMap)?.image?.width===4096&&m.toneMapped===false);}});return bakedAtlas;
+  })).toBe(true);
+  await expect(page.locator('body')).toHaveAttribute('data-initial-coastal-brand', 'khetan');
+  await page.evaluate(()=>{const el=document.querySelector('.coastal-journey') as HTMLElement;window.scrollTo({top:el.offsetTop+(el.offsetHeight-innerHeight)*.32,behavior:'instant'});});
+  await expect(viewer).toHaveAttribute('brand', 'ajeya');
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  await expect(viewer).toHaveAttribute('brand', 'khetan');
+  await page.getByRole('button', { name: 'Pause ambient motion' }).click();
+  await expect(viewer).toHaveAttribute('paused', '');
+  const before = await viewer.evaluate(el => (el as HTMLElement & {elapsed:number}).elapsed);
+  await page.waitForTimeout(300);
+  expect(await viewer.evaluate(el => (el as HTMLElement & {elapsed:number}).elapsed)).toBe(before);
+  await page.evaluate(()=>{const el=document.querySelector('.coastal-journey') as HTMLElement;window.scrollTo({top:el.offsetTop+(el.offsetHeight-innerHeight)*.9,behavior:'instant'});});
+  await expect(page.locator('.coastal-journey')).toHaveAttribute('data-phase','detail');
+  await expect.poll(async()=>Number(await viewer.getAttribute('data-progress'))).toBeGreaterThan(.97);
+  await page.screenshot({ path: 'reference/coastal-detail-tested.png' });
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  await expect.poll(async()=>Number(await viewer.getAttribute('data-progress'))).toBeLessThan(.02);
+  expect(errors).toEqual([]);
 });
 test('mobile navigation, layout and reduced motion work', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
+  await expect(page.getByRole('button', { name: 'Play ambient motion' })).toBeVisible();
   await page.getByRole('button', { name: 'Open menu' }).click();
   await page.getByRole('navigation').getByRole('link', { name: 'Our systems' }).click();
   await expect(page.getByRole('button', { name: 'Open menu' })).toHaveAttribute('aria-expanded', 'false');
@@ -53,4 +78,13 @@ test('mobile navigation, layout and reduced motion work', async ({ page }) => {
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await page.evaluate(()=>window.scrollTo(0,0));
   await page.screenshot({ path: 'reference/mobile.png', fullPage: true });
+});
+test('failed 3D download retains accessible collection navigation', async ({ page })=>{
+  await page.route('**/models/coastal-environment.glb', route=>route.abort());
+  await page.goto('/');
+  await expect(page.locator('.coastal-journey')).toHaveClass(/scene-failed/,{timeout:30000});
+  await expect(page.locator('.coastal-fallback')).toHaveCount(0);
+  await expect(page.getByRole('status')).toContainText('3D unavailable');
+  await page.locator('.coastal-project').click();
+  await expect(page.locator('#systems')).toBeInViewport();
 });

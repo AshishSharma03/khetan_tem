@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import './coastal.css';
+import './coastal-journey.css';
 export const metadata: Metadata = {
   title: 'AJEYA — A better frame of living.',
   description: 'Discover Khetan Ajeya engineered aluminium windows and doors. Explore 20mm and 27mm sliding systems and 40mm and 50mm casement systems.',

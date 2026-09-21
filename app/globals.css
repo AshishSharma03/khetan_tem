@@ -6,3 +6,7 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero-slide img{transform:none}}
 
 .brand .original-logo{width:auto;height:80px;object-fit:contain;mix-blend-mode:multiply}footer .brand .original-logo{height:100px}@media(max-width:700px){.brand .original-logo{height:64px}footer .brand .original-logo{height:88px}}
+
+.social-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.social-links a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:24px;color:var(--teal);font-size:11px;transition:background .2s,color .2s}.social-links a:hover{background:var(--teal);color:white}.social-links a svg{flex-shrink:0}
+
+.footer-phones{display:flex;flex-direction:column;gap:4px;margin-top:14px}.footer-phones a{font-size:12px;color:var(--teal);padding:8px 0;display:inline-block}

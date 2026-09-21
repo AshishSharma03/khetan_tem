@@ -1,0 +1,20 @@
+{
+  "source": "../Ajeya_Sunny_Local.blend",
+  "bake": "Cycles DIFFUSE COLOR DIRECT INDIRECT",
+  "samples": 128,
+  "denoise": "OIDN with clean albedo guide",
+  "atlas": [
+    4096,
+    4096
+  ],
+  "display_transform": "AgX",
+  "exposure": -0.4000000059604645,
+  "baked_objects": 198,
+  "dynamic_objects": 308,
+  "seconds": 107.4,
+  "glb_bytes": 14718476,
+  "sha256": "9011a47b9a61b024c2d64e3e0b438c9dc0156635e3e077fba23ccc87ad79be02",
+  "fixtures": "coastal-fixtures.json",
+  "optimized_bytes": 8427536,
+  "optimized_sha256": "e6c1a05a8a030b9a9394868414f81f653b0ac645bc162356b096af2e6c77e741"
+}
