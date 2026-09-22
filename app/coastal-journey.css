@@ -94,3 +94,56 @@ body:has(.coastal-journey):not(.past-coastal-hero) header::before{background:lin
 body:has(.coastal-journey):not(.past-coastal-hero) header::before{background:linear-gradient(180deg,#00000040,#00000015 48%,transparent)}
 body:has(.coastal-journey):not(.past-coastal-hero) header::after{content:'';position:absolute;left:0;top:0;width:min(620px,55vw);height:175px;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.78) 23%,rgba(255,255,255,.32) 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000c 32%,#0005 65%,transparent 100%)}
 @media(max-width:700px){body:has(.coastal-journey):not(.past-coastal-hero) header::after{width:80vw;height:145px;background:linear-gradient(90deg,#fffffff0,#ffffffa6 27%,#ffffff33 65%,transparent)}}
+
+/* Lightweight image hero: no WebGL, model downloads or render loop. */
+.coastal-image{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.coastal-image video{width:100%;height:100%;object-fit:cover;transform:none}
+.lightweight-hero .coastal-wordmark{z-index:4;opacity:var(--intro-opacity);pointer-events:none;color:#f5f5ec}
+@media(prefers-reduced-motion:reduce){.coastal-image video{transform:none}}
+
+body:has(.coastal-journey):not(.past-coastal-hero) header .header-inner{transform:translateY(12px)}
+@media(max-width:700px){body:has(.coastal-journey):not(.past-coastal-hero) header .header-inner{transform:translateY(8px)}}
+
+/* Responsive product annotation and scroll-responsive brand sizing. */
+body:has(.coastal-journey) header .brand .original-logo{transform:scale(var(--logo-scale,1));transform-origin:left top;transition:transform .18s ease-out}
+body:has(.coastal-journey):not(.past-coastal-hero) header .header-inner{transform:translateY(18px)}
+.coastal-journey .coastal-intro{top:156px}
+.profile-callout{position:absolute;z-index:5;top:58%;left:55%;width:280px;padding:18px 20px;background:#153a3ce8;border:1px solid #ffffff45;border-radius:12px;color:#fff;opacity:var(--detail-opacity);transform:translateY(calc((1 - var(--detail-opacity))*12px));pointer-events:none;transition:transform .3s}
+.coastal-journey[data-phase=detail] .profile-callout{pointer-events:auto}
+.profile-label{font-size:8px;letter-spacing:1.2px;color:#cee6d7}.profile-callout h3{font-size:17px;font-weight:500;margin:10px 0}.profile-callout p{font-size:12px;line-height:1.7;color:#e0e9e5}.profile-callout a{display:flex;align-items:center;gap:12px;font-size:11px;margin-top:14px}.profile-pointer{position:absolute;width:65px;height:50px;right:100%;bottom:100%;border-left:1px solid #fff;border-bottom:1px solid #fff;transform:translateY(25px)}.profile-pointer i{position:absolute;width:10px;height:10px;left:-5px;top:-5px;border-radius:50%;background:#d9edac;box-shadow:0 0 0 5px #d9edac30;animation:profilePulse 2s ease-in-out infinite}
+@keyframes profilePulse{50%{box-shadow:0 0 0 10px #d9edac00}}
+.coastal-journey .aluminium-story{display:none}
+@media(max-width:700px){
+body:has(.coastal-journey):not(.past-coastal-hero) header .header-inner{transform:translateY(15px)}
+.coastal-journey .coastal-intro{top:124px;font-size:9px}
+.lightweight-hero .coastal-wordmark{top:27%;font-size:22vw;height:1em}
+.coastal-image video{object-fit:cover;object-position:48% center}
+.coastal-journey .coastal-caption{bottom:232px}.coastal-journey .coastal-caption h2{font-size:27px}
+.coastal-journey .coastal-project{bottom:118px;padding:14px 16px}.coastal-journey .coastal-project p{display:block;font-size:10px;line-height:1.6;margin-top:7px}
+.coastal-journey .coastal-project strong{font-size:13px}.coastal-journey .coastal-project small{font-size:8px}
+.profile-callout{top:auto;bottom:150px;left:6%;right:6%;width:auto;padding:18px}.profile-pointer{left:55%;right:auto;bottom:100%;height:70px;width:35px;transform:none}
+.coastal-journey .coastal-bottom{gap:12px;bottom:20px}.coastal-scroll{font-size:8px}.ambient-toggle{font-size:8px;min-height:44px}.replay-intro{bottom:77px;font-size:10px;min-height:32px}
+.coastal-journey .journey-indicator{display:flex;position:absolute;bottom:68px;left:0;font-size:8px}.journey-indicator>div{width:60px}
+}
+@media(max-height:720px) and (max-width:700px){.coastal-journey .coastal-intro{top:119px;font-size:8px}.lightweight-hero .coastal-wordmark{top:34%;font-size:19vw}.coastal-journey .coastal-caption{bottom:222px}.coastal-journey .coastal-caption h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){body:has(.coastal-journey) header .brand .original-logo,.profile-callout{transition:none}.profile-pointer i{animation:none}}
+
+/* Keep the brand centered and the product annotation visible from arrival. */
+.lightweight-hero .coastal-wordmark{top:50%;left:4%;right:4%;width:92%;height:1em;transform:translateY(-50%);text-align:center}
+.profile-callout{opacity:1;transform:none;pointer-events:auto;top:auto;bottom:145px;left:52%;width:290px}
+.profile-pointer{width:45px;height:95px;left:0;right:auto;bottom:100%;transform:none}
+.coastal-journey .coastal-project{display:none}
+@media(max-width:700px){
+.lightweight-hero .coastal-wordmark{top:50%;left:4%;right:4%;width:92%;font-size:22vw;height:1em;transform:translateY(-50%)}
+.coastal-journey .coastal-caption{top:172px;bottom:auto}.coastal-journey .coastal-caption h2{font-size:25px}
+.profile-callout{left:6%;right:6%;bottom:126px;width:auto;padding:14px 16px}
+.profile-callout h3{font-size:15px;margin:8px 0}.profile-callout p{font-size:11px;line-height:1.6}.profile-callout a{margin-top:10px}
+.profile-pointer{left:55%;width:25px;height:60px}.profile-label{font-size:7px}
+}
+@media(max-height:720px) and (max-width:700px){.coastal-journey .coastal-caption{top:164px}.coastal-journey .coastal-caption h2{font-size:20px}.profile-callout{bottom:114px;padding:12px}.profile-callout p{font-size:10px}.profile-pointer{height:28px}}
+
+/* Product detail follows the brand sequence, in a warm neutral finish. */
+.coastal-journey .profile-callout{background:#f7f6f0f5;color:#263c3a;border:1px solid #ffffffb3;border-radius:8px;box-shadow:0 12px 36px #071d2426;backdrop-filter:blur(10px);opacity:var(--profile-reveal,0);transform:translateY(calc((1 - var(--profile-reveal,0))*24px));visibility:hidden;pointer-events:none}
+.coastal-journey[data-profile-visible=true] .profile-callout{visibility:visible;pointer-events:auto}
+.profile-callout .profile-label{color:#63716a;letter-spacing:1.4px}.profile-callout h3{color:#263c3a;font-weight:600}.profile-callout p{color:#53645d}.profile-callout a{color:#087f7d;border-top:1px solid #243f391a;padding-top:12px}.profile-callout .profile-pointer{border-color:#ffffffbb}.profile-callout .profile-pointer i{background:#f7f6f0;box-shadow:0 0 0 5px #ffffff35}
+@media(prefers-reduced-motion:reduce){.coastal-journey .profile-callout{transform:none}}

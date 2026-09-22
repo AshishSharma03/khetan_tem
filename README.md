@@ -1,3 +1,7 @@
+# Current hero
+
+The hero uses a lightweight image and CSS scroll transitions. Three.js has been removed; the browser no longer downloads GLB models or runs WebGL. Existing models and bake scripts are retained only as source assets.
+
 # Ajeya architectural systems
 
 ## Coastal hero
@@ -46,3 +50,9 @@ Configuration reference: https://vercel.com/docs/project-configuration
 ## Website pages
 
 `/catalogue` presents all six systems with filters and expandable technical sheets, without PDF downloads. `/contact` offers contact numbers, social links and a validated form that opens an email draft; it does not send or store enquiries on a server.
+
+## Private publishing studio
+
+Visit `/admin` to manage blog articles and gallery photos. The local admin account is configured with a salted scrypt hash in ignored `.env.local`. Never commit this file. SQLite posts, sessions and uploaded WebP images are stored together in ignored `.data/ajeya.sqlite`; back up the entire data directory while the server is stopped. Use Node 22.13+ (tested with Node 24). Set `CMS_DATA_DIR` to a permanent writable directory on your Node hosting server, `CMS_ORIGIN` to the exact HTTPS website origin, and configure `ADMIN_EMAIL` and `ADMIN_PASSWORD_HASH` in server environment variables. HTTPS is required for production session cookies.
+
+This local SQLite setup cannot publish persistently on Vercel serverless functions. The CMS explicitly rejects Vercel storage use; migrate to a managed database/object store before deploying these admin changes on Vercel. No deployment has been performed.
