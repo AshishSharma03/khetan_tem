@@ -15,7 +15,7 @@ export function database(){
  if(!db.prepare('SELECT key FROM settings WHERE key=?').get('seeded')){for(const p of seed)db.prepare('INSERT OR IGNORE INTO entries VALUES (?,?)').run(p.slug,JSON.stringify({...p,id:p.slug,kind:'blog'}));db.prepare('INSERT INTO settings VALUES (?,?)').run('seeded','1');}
  return db;
 }
-export function entries(publishedOnly=false):Entry[]{return (database().prepare('SELECT data FROM entries').all() as {data:string}[]).map(r=>JSON.parse(r.data) as Entry).filter(p=>!publishedOnly||p.published).sort((a,b)=>b.date.localeCompare(a.date));}
+export function entries(publishedOnly=false):Entry[]{if(process.env.VERCEL&&publishedOnly)return seed.filter(p=>p.published).map(p=>({...p,id:p.slug,kind:'blog' as const}));return (database().prepare('SELECT data FROM entries').all() as {data:string}[]).map(r=>JSON.parse(r.data) as Entry).filter(p=>!publishedOnly||p.published).sort((a,b)=>b.date.localeCompare(a.date));}
 const digest=(v:string)=>createHash('sha256').update(v).digest('hex');
 export async function authenticated(){const token=(await cookies()).get('ajeya_admin')?.value;if(!token)return false;const row=database().prepare('SELECT expires FROM sessions WHERE token=?').get(digest(token)) as {expires:number}|undefined;return !!row&&row.expires>Date.now();}
 export function sameOrigin(req:Request){const expected=process.env.CMS_ORIGIN||new URL(req.url).origin;return req.headers.get('origin')===expected;}

@@ -1,6 +1,7 @@
+import {pageMetadata} from '../../lib/seo';
 import {PhoneLinks,SocialLinks} from '../components/ContactLinks';
 import InnerHeader from '../components/InnerHeader';
 import ContactForm from './ContactForm';
 import '../inner-pages.css';
-export const metadata={title:'Let’s talk — Khetan Ajeya'};
+export const metadata=pageMetadata('Contact Khetan Ajeya | Aluminium Windows & Doors','Contact Khetan Ajeya in Jamshedpur for aluminium window and door systems. Call 9241807441 or 9263532569 or send your project enquiry.','/contact');
 export default function Contact(){return <><InnerHeader/><main className="contact-page"><section className="contact-intro"><span className="editorial-kicker">A CONVERSATION IS A BEAUTIFUL BEGINNING</span><h1>Your next chapter.<br/><em>Beautifully framed.</em></h1><p>A home filled with light. A space with a new perspective.<br/>Tell us what you’re imagining. Let’s give it a frame.</p><div className="contact-art"><img src="/images/coastal.webp" alt="Coastal living framed by aluminium glazing"/><span>OPEN UP TO<br/><em>possibility.</em></span></div><a className="email-link" href="mailto:sales@khetangroup.net">sales@khetangroup.net ↗</a><PhoneLinks/><div className="contact-address"><span>COME FIND US</span><p>Khetan Ajinkya · Plot No. M-20(p), 6th Phase<br/>Adityapur Industrial Area, Gamharia<br/>Jamshedpur, Jharkhand, India</p></div></section><section className="enquiry-panel"><span className="editorial-kicker">01 / YOUR VISION STARTS HERE</span><h2>Let’s make<br/><em>room for your ideas.</em></h2><ContactForm/><SocialLinks/></section></main></>}

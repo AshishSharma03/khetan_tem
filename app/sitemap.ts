@@ -1,0 +1,5 @@
+import type {MetadataRoute} from 'next';
+import {getPosts} from './blog/posts';
+import {siteUrl} from '../lib/seo';
+export const dynamic='force-dynamic';
+export default function sitemap():MetadataRoute.Sitemap{return [...['/','/catalogue','/contact','/blog','/gallery'].map(path=>({url:siteUrl+path})),...getPosts().map(p=>({url:siteUrl+'/blog/'+p.slug,images:[siteUrl+p.image]}))];}
