@@ -34,7 +34,7 @@ export default function CoastalHero() {
     return () => { cancelAnimationFrame(frame); document.body.classList.remove('past-coastal-hero'); document.body.style.removeProperty('--logo-scale'); window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); };
   }, []);
   useEffect(()=>{const el=video.current;if(!el)return;if(paused)el.pause();else el.play().catch(()=>setPaused(true));},[paused]);
-  return <section ref={section} className="coastal-journey lightweight-hero" aria-label="From coastal living to aluminium detail">
+  return <section id="home" ref={section} className="coastal-journey lightweight-hero" aria-label="From coastal living to aluminium detail">
     <div className="coastal-hero">
       <div className="coastal-sky" />
       <div className="coastal-intro"><span><i /> ENGINEERED ALUMINIUM.<br />EXTRAORDINARY POSSIBILITIES.</span><span>THE ARCHITECTURE SERIES<br />BY KHETAN GROUP</span></div>
