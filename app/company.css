@@ -27,3 +27,18 @@
 @keyframes door-breathe{50%{box-shadow:0 0 0 15px #ffffff00}}
 @media(max-width:700px){.motion-background{margin-top:-110px;min-height:calc(110svh + 110px);padding-top:420px;mask-image:linear-gradient(to bottom,transparent,#000 110px);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 110px)}.motion-background>video{object-position:30% center;height:62%}.motion-copy{width:100%}.motion-whitewash{background:linear-gradient(180deg,transparent 0%,#ffffff08 28%,#ffffffb3 46%,#fffffff5 63%,#f8f8f3 85%)}.door-focus{top:32%;left:12%}.door-focus>b{font-size:7px;letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){.motion-background{margin-top:0;mask-image:none;-webkit-mask-image:none}.motion-copy{opacity:1;transform:none}.door-focus{opacity:1;transform:none}.door-focus>span{animation:none}}
+/* Keep the hero's supporting copy readable throughout its scroll journey. */
+.coastal-journey .coastal-intro,.coastal-journey .coastal-caption{opacity:1;visibility:visible;z-index:9;text-shadow:0 2px 10px #102b2bcc,0 1px 3px #102b2baa}
+/* The brand sequence is timed; the hero no longer holds several screens of scroll. */
+.coastal-journey.automatic-hero{height:100svh;min-height:600px;--intro-opacity:1}
+.automatic-hero .coastal-hero{position:relative;height:100%;min-height:600px}
+.automatic-hero .coastal-wordmark{opacity:1;transition:opacity 1.2s ease,filter 1.2s ease}
+.automatic-hero .coastal-wordmark.brand-finished{opacity:0;filter:blur(8px)}
+.automatic-hero .coastal-bottom{justify-content:flex-end}
+@media(prefers-reduced-motion:reduce){.automatic-hero .coastal-wordmark,.automatic-hero .coastal-wordmark>span{transition:none}}
+.automatic-hero+.motion-background{margin-top:0}
+/* Match the cover CTA to the navigation's translucent pill hover. */
+body:has(.coastal-hero) header .header-cta{padding:13px 21px;border-radius:30px;background:transparent;transition:background .25s ease,color .25s ease}
+body:has(.coastal-hero):not(.past-coastal-hero) header .header-cta:hover,body:has(.coastal-hero):not(.past-coastal-hero) header .header-cta:focus-visible{background:#ffffff35;color:#fff}
+body.past-coastal-hero:has(.coastal-hero) header .header-cta:hover,body.past-coastal-hero:has(.coastal-hero) header .header-cta:focus-visible{background:#087f7d0d;color:#087f7d}
+@media(prefers-reduced-motion:reduce){body:has(.coastal-hero) header .header-cta{transition:none}}
