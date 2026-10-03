@@ -1,22 +1,22 @@
 'use client';
+import HoverVideoLayer from './HoverVideoLayer';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, RotateCcw, Pause, Play } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, RotateCcw, Pause, Play } from 'lucide-react';
 
 export default function CoastalHero() {
   const section = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
-  const [brand, setBrand] = useState(false);
+  const logoVideo=useRef<HTMLVideoElement>(null);
   const [hidden,setHidden]=useState(false);
   const [replay,setReplay]=useState(0);
   useEffect(()=>{
-    setBrand(false);setHidden(false);
-    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(reduced){setBrand(true);return;}
-    const reveal=setTimeout(()=>setBrand(true),2500);
-    const hide=setTimeout(()=>setHidden(true),5800);
-    return()=>{clearTimeout(reveal);clearTimeout(hide)};
+    const el=logoVideo.current;if(!el)return;
+    setHidden(false);el.currentTime=0;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){setHidden(true);return;}
+    el.play().catch(()=>{});
   },[replay]);
+  useEffect(()=>{const el=logoVideo.current;if(!el||hidden)return;if(paused)el.pause();else if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)el.play().catch(()=>{});},[paused,hidden]);
   useEffect(() => {
     setPaused(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }, []);
@@ -44,16 +44,18 @@ export default function CoastalHero() {
     <div className="coastal-hero">
       <div className="coastal-sky" />
       <div className="coastal-intro"><span><i /> ENGINEERED ALUMINIUM.<br />EXTRAORDINARY POSSIBILITIES.</span><span>THE ARCHITECTURE SERIES<br />BY KHETAN GROUP</span></div>
-      <h1 className={`coastal-wordmark ${brand ? 'brand-revealed' : ''} ${hidden ? 'brand-finished' : ''}`} aria-label="KHETAN AJEYA — a better frame of living"><span className="word-khetan" aria-hidden="true">KHETAN</span><span className="word-ajeya" aria-hidden="true">AJEYA</span></h1>
+      <h1 className="hero-accessible-title">KHETAN AJEYA ? A better frame of living</h1>
+      <div className={`hero-logo-film ${hidden?'is-finished':''}`} aria-hidden="true"><video ref={logoVideo} src="/LogoAnimation.mp4" muted playsInline preload="auto" onEnded={()=>setHidden(true)}/></div>
 
       <div className="coastal-image"><video ref={video} src="/Cover_video%20.mp4" muted loop playsInline preload="auto" aria-label="Khetan Ajeya cover video" /></div>
-      <div className="coastal-vignette" /><div className="hero-handoff" aria-hidden="true"/>
+      <HoverVideoLayer paused={paused}/><div className="coastal-vignette" /><div className="hero-handoff" aria-hidden="true"/>
 
       <div className="coastal-caption"><span>01 / COASTAL LIVING</span><h2>A better frame.<br /><em>A wider world.</em></h2></div>
       <a className="coastal-project" href="#systems"><span className="project-dot"/><div><small>OPEN UP TO MORE</small><strong>Life, beautifully framed.</strong><p>Aluminium windows & doors<br />designed around your world.</p></div><ArrowUpRight size={24}/></a>
       <div className="aluminium-story"><span className="detail-kicker">02 / THE FINER DETAIL</span><h2>Quiet precision.<br/><em>Lasting character.</em></h2><p>Get closer to the aluminium profiles<br/>that frame your everyday.</p><a href="#systems">Discover our systems <ArrowUpRight size={19}/></a><div className="detail-material"><span/><div>ALUMINIUM<br/><small>6063 T6 · Strength in every detail</small></div></div></div>
-      <div className="coastal-bottom"><button className="ambient-toggle" aria-label={paused?"Play hero video":"Pause hero video"} onClick={()=>setPaused(!paused)}>{paused?<Play size={13}/>:<Pause size={13}/>}<span>{paused?"PLAY VIDEO":"PAUSE VIDEO"}</span></button></div>
-      <button className="replay-intro" aria-label="Replay KHETAN to AJEYA animation" onClick={()=>setReplay(v=>v+1)}><RotateCcw size={13}/> Replay intro</button>
+      
+      <div className="coastal-bottom"><button className="hero-next-section" aria-label="Scroll down to next section" onClick={()=>{const next=section.current?.nextElementSibling;if(next){const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:window.scrollY+next.getBoundingClientRect().top-90,behavior:reduced?'instant':'smooth'});}}}><span><ArrowDown size={22}/></span><small>SCROLL DOWN</small></button><button className="ambient-toggle" aria-label={paused?"Play hero video":"Pause hero video"} onClick={()=>setPaused(!paused)}>{paused?<Play size={13}/>:<Pause size={13}/>}<span>{paused?"PLAY VIDEO":"PAUSE VIDEO"}</span></button></div>
+      <button className="replay-intro" aria-label="Replay logo animation" onClick={()=>setReplay(v=>v+1)}><RotateCcw size={13}/> Replay intro</button>
     </div><div id="aluminium-end" className="journey-end"/>
   </section>;
 }
