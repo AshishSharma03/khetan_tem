@@ -140,3 +140,25 @@ body:has(.automatic-hero):not(.past-coastal-hero) header::after{content:'';posit
 #systems .product-card:hover .product-image>img,#systems .product-card:focus-visible .product-image>img{filter:grayscale(0)}
 @media(hover:none){#systems .product-image>img{filter:none}}
 @media(prefers-reduced-motion:reduce){#systems .product-image>img{transition:none}}
+/* Solid themed navigation on the cover and after scrolling. */
+body:has(.coastal-hero) header,body:has(.coastal-journey):not(.past-coastal-hero) header{background:#f8f8f3;box-shadow:0 1px 0 #183e4014,0 5px 22px #183e4008;backdrop-filter:none}
+body:has(.coastal-hero) header::before,body:has(.coastal-hero) header::after{display:none}
+body:has(.coastal-hero) header .nav{background:#eaf0e8;border-color:#d9e2d8}
+body:has(.coastal-hero) header .nav a,body:has(.coastal-hero) header .header-cta,body:has(.coastal-hero) header .menu-toggle{color:#26494d}
+body:has(.coastal-hero) header .nav a:hover,body:has(.coastal-journey):not(.past-coastal-hero) header .header-cta:hover,body:has(.coastal-journey):not(.past-coastal-hero) header .header-cta:focus-visible{background:#087f7d12;color:#087f7d}
+body:has(.coastal-journey):not(.past-coastal-hero) header .header-inner{transform:none}
+@media(max-width:700px){body:has(.coastal-hero) header .nav.open{background:#f8f8f3}body:has(.coastal-hero) header .nav.open a{color:#26494d}}
+/* Keep the logo within the now-solid navbar, including its initial hero state. */
+body:has(.coastal-journey) header .brand{height:100%;align-items:center;flex-shrink:0}
+body:has(.coastal-journey) header .brand .original-logo{height:72px;max-height:calc(100% - 16px);width:auto;max-width:100%;object-fit:contain;transform:none;transition:none}
+@media(max-width:700px){body:has(.coastal-journey) header .brand .original-logo{height:60px;max-height:calc(100% - 16px)}}
+/* Improve navigation readability without changing the header height. */
+body:has(.coastal-hero) header .nav a{font-size:14px;font-weight:600;color:#183d3b;padding:11px 16px;line-height:1.35}
+body:has(.coastal-hero) header .header-cta{font-size:14px;font-weight:600;color:#183d3b;line-height:1.35}
+body:has(.coastal-hero) header .nav a:first-child{color:#183d3b;background:#fff}
+@media(min-width:701px) and (max-width:1150px){body:has(.coastal-hero) header .nav a{font-size:13px;padding:10px 9px}body:has(.coastal-hero) header .brand{width:95px}body:has(.coastal-hero) header .header-cta{padding:12px;gap:12px}}
+@media(max-width:700px){body:has(.coastal-hero) header .nav.open a{font-size:16px;font-weight:600;padding:14px 16px;color:#183d3b}body:has(.coastal-hero) header .header-cta{font-size:13px}}
+
+header.inner-header{height:90px;padding:8px 4%;background:#f8f8f3;border-bottom:1px solid #d9e2d8;box-shadow:0 5px 22px #183e4008;gap:24px}header.inner-header>a img{width:auto;height:72px;object-fit:contain}header.inner-header nav{display:flex;gap:4px;padding:7px;background:#eaf0e8;border:1px solid #d9e2d8;border-radius:40px}header.inner-header nav a{font-size:14px;font-weight:600;line-height:1.35;color:#183d3b;padding:11px 16px;border:0;border-radius:28px;transition:background .2s,color .2s}header.inner-header nav a[aria-current=page]{background:white;color:#183d3b}header.inner-header nav a:hover{background:#087f7d12;color:#087f7d}.inner-menu-toggle{display:none;background:transparent;color:#183d3b;padding:10px}
+@media(max-width:700px){header.inner-header{height:76px;padding:8px 6%}header.inner-header>a img{height:60px}.inner-menu-toggle{display:grid;place-items:center;margin-left:auto}header.inner-header nav{display:none;position:absolute;top:76px;left:0;right:0;background:#f8f8f3;border-radius:0;padding:16px 6%;border:0;border-bottom:1px solid #d9e2d8;box-shadow:0 12px 20px #183e4012}header.inner-header nav.is-open{display:flex;flex-direction:column;gap:4px}header.inner-header nav a{font-size:16px;padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){header.inner-header nav a{transition:none}}
