@@ -220,3 +220,46 @@ body:has(.automatic-hero):not(.past-coastal-hero) header .nav a[aria-current=loc
 /* Consistent underline-only active navigation across all public pages. */
 body:has(.coastal-journey) header .nav a,header.inner-header nav a{border-bottom:2px solid transparent;border-radius:0}
 body:has(.coastal-journey) header .nav a[aria-current=location],body:has(.coastal-journey) header .nav a[aria-current=location]:hover,body.past-coastal-hero:has(.coastal-journey) header .nav a[aria-current=location],body:has(.coastal-journey) header .nav.open a[aria-current=location],header.inner-header nav a[aria-current=page],header.inner-header nav a[aria-current=page]:hover{background:transparent;color:#087f7d;border-bottom-color:#087f7d}
+/* Inner pages: plain navigation, no pill container behind the links. */
+@media(min-width:701px){header.inner-header nav{background:transparent;border:0;border-radius:0;padding:0}}
+/* Our story: text stays on the left; the door film fills the right half and fades in from the left. */
+@media(min-width:701px){
+.door-studio{position:relative;isolation:isolate;overflow:hidden;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(720px,100svh);align-content:center}
+.door-studio>:not(.door-studio-film){grid-column:1;position:relative;z-index:1}
+.door-studio-index{grid-template-columns:1fr 1fr;gap:10px 30px}.door-studio-index>span{grid-column:1/-1}
+.door-studio-film{position:absolute;top:0;right:0;bottom:0;width:55%;max-height:none;aspect-ratio:auto;border-radius:0;box-shadow:none;background:#dce2da}
+.door-studio-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.door-studio-film::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#f3f4ee 0%,rgba(243,244,238,.85) 15%,rgba(243,244,238,.45) 35%,rgba(243,244,238,0) 60%)}
+.door-studio-filmbar{z-index:1;left:auto;padding:0 28px 24px;background:none}.door-studio-filmbar>span{display:none}
+}
+/* Mirror the door film horizontally. */
+.door-studio-film video{transform:scaleX(-1)}
+/* Close the gap between the story text and the film: wider film, shorter fade. */
+@media(min-width:701px){
+.door-studio{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+.door-studio-film{width:62%}
+.door-studio-film::after{background:linear-gradient(90deg,#f3f4ee 0%,rgba(243,244,238,.75) 8%,rgba(243,244,238,.3) 20%,rgba(243,244,238,0) 34%)}
+}
+/* Story layout: full-width top rule, text and links on the left, film on the right. */
+@media(min-width:701px){
+.door-studio{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:5%}
+.door-studio>.door-studio-top{grid-column:1/-1}
+.door-studio-title{max-width:none}
+.door-story-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.door-story-block+.door-story-block{margin-top:0}
+.door-story-block h3{font-size:12px}
+.door-studio-title .door-story-block p{font-size:15px;line-height:1.75;max-width:none}
+.door-studio-film{width:50%;background:#f3f4ee}
+.door-studio-film video{left:-1px;width:calc(100% + 1px)}
+.door-studio-film::after{background:linear-gradient(180deg,rgba(243,244,238,.9) 0%,rgba(243,244,238,0) 18%),linear-gradient(90deg,#f3f4ee 0%,rgba(243,244,238,.75) 8%,rgba(243,244,238,.3) 20%,rgba(243,244,238,0) 34%)}
+.door-studio-top>span:last-child{color:#203c36}
+}
+@media(min-width:701px) and (max-width:1050px){.door-story-grid{grid-template-columns:1fr;gap:20px}}
+@media(max-width:700px){.door-story-block+.door-story-block{margin-top:22px}}
+/* Nav hover: no pill background; inactive links grow a thin underline from the centre. */
+body header .nav a,body header.inner-header nav a{background-image:linear-gradient(currentColor,currentColor)!important;background-repeat:no-repeat!important;background-origin:border-box!important;background-clip:border-box!important;background-position:50% 100%!important;background-size:0% 1px!important;transition:background-size .35s ease-in,border-color .3s ease-in,color .3s ease-in,background-color .3s ease-in!important}
+body header .nav a:not([aria-current]):hover,body header.inner-header nav a:not([aria-current]):hover{background-color:transparent!important;color:#183d3b!important;border-bottom-color:transparent!important;background-size:50% 1px!important}
+body header .nav a[aria-current],body header.inner-header nav a[aria-current]{background-size:0% 1px!important}
+@media(prefers-reduced-motion:reduce){body header .nav a,body header.inner-header nav a{transition:none!important}}
+/* Media protection: no dragging or long-press save of images and video. */
+body:not(:has(main.studio)) :is(img,video){-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
