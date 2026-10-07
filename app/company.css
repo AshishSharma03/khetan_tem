@@ -162,3 +162,61 @@ body:has(.coastal-hero) header .nav a:first-child{color:#183d3b;background:#fff}
 header.inner-header{height:90px;padding:8px 4%;background:#f8f8f3;border-bottom:1px solid #d9e2d8;box-shadow:0 5px 22px #183e4008;gap:24px}header.inner-header>a img{width:auto;height:72px;object-fit:contain}header.inner-header nav{display:flex;gap:4px;padding:7px;background:#eaf0e8;border:1px solid #d9e2d8;border-radius:40px}header.inner-header nav a{font-size:14px;font-weight:600;line-height:1.35;color:#183d3b;padding:11px 16px;border:0;border-radius:28px;transition:background .2s,color .2s}header.inner-header nav a[aria-current=page]{background:white;color:#183d3b}header.inner-header nav a:hover{background:#087f7d12;color:#087f7d}.inner-menu-toggle{display:none;background:transparent;color:#183d3b;padding:10px}
 @media(max-width:700px){header.inner-header{height:76px;padding:8px 6%}header.inner-header>a img{height:60px}.inner-menu-toggle{display:grid;place-items:center;margin-left:auto}header.inner-header nav{display:none;position:absolute;top:76px;left:0;right:0;background:#f8f8f3;border-radius:0;padding:16px 6%;border:0;border-bottom:1px solid #d9e2d8;box-shadow:0 12px 20px #183e4012}header.inner-header nav.is-open{display:flex;flex-direction:column;gap:4px}header.inner-header nav a{font-size:16px;padding:14px 16px}}
 @media(prefers-reduced-motion:reduce){header.inner-header nav a{transition:none}}
+
+.enquiry-side-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:30;writing-mode:vertical-rl;display:flex;align-items:center;gap:14px;background:#087f7d;color:white;border:1px solid #ffffff40;border-right:0;border-radius:10px 0 0 10px;padding:22px 13px;font-size:13px;font-weight:600;letter-spacing:.5px;box-shadow:0 5px 22px #173c4226;transition:background .2s}.enquiry-side-tab:hover{background:#075f5e}.quick-enquiry{position:fixed;inset:0;margin:auto;width:min(660px,calc(100vw - 32px));max-height:calc(100dvh - 40px);padding:40px;border:1px solid #dce0d9;border-radius:18px;background:#f8f8f3;color:#203c38;overflow:auto;box-shadow:0 30px 100px #102b2b55}.quick-enquiry::backdrop{background:#102b2b99;backdrop-filter:blur(5px)}.quick-enquiry[open]{animation:enquiry-appear .25s ease both}.quick-enquiry .enquiry-close{position:absolute;right:16px;top:16px;display:grid;place-items:center;width:38px;height:38px;background:#e6ede4;border-radius:50%;color:#203c38}.quick-enquiry>.eyebrow{padding-right:32px;font-size:9px}.quick-enquiry h2{font-size:38px;letter-spacing:-1.5px;margin:18px 0 12px}.enquiry-intro{font-size:13px;line-height:1.8;color:#5a7067;margin-bottom:28px}.quick-enquiry .enquiry-form{display:grid;gap:22px}.quick-enquiry .form-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}.quick-enquiry label{display:grid;gap:8px;font-size:12px;min-width:0}.quick-enquiry input,.quick-enquiry select,.quick-enquiry textarea{width:100%;min-width:0;padding:12px;border:1px solid #bbcbbf;border-radius:5px;background:white;color:#203c38;font:14px Arial}.quick-enquiry textarea{resize:vertical}.quick-enquiry input:focus,.quick-enquiry select:focus,.quick-enquiry textarea:focus{outline:2px solid #087f7d;outline-offset:2px}.quick-enquiry button[type=submit]{display:flex;align-items:center;justify-content:space-between;background:#087f7d;color:white;padding:16px 20px;border-radius:6px;font-size:13px}.quick-enquiry .form-note,.quick-enquiry [role=status]{font-size:11px;line-height:1.7;color:#5a7067}@keyframes enquiry-appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@media(max-width:700px){.enquiry-side-tab{font-size:11px;padding:16px 9px}.quick-enquiry{padding:32px 22px 24px}.quick-enquiry .form-pair{grid-template-columns:1fr;gap:18px}.quick-enquiry h2{font-size:32px}.quick-enquiry>.eyebrow{font-size:8px;max-width:250px}}@media(prefers-reduced-motion:reduce){.quick-enquiry[open]{animation:none}.enquiry-side-tab{transition:none}}
+/* Home cover navigation: opaque at the top, fading into the video below. */
+body:has(.automatic-hero):not(.past-coastal-hero) header{background:linear-gradient(180deg,rgba(248,248,243,1) 0%,rgba(248,248,243,.8) 38%,rgba(248,248,243,0) 100%);box-shadow:none;backdrop-filter:none}
+/* Larger cover header; regular sizing resumes after the hero. */
+body:has(.automatic-hero):not(.past-coastal-hero) header{height:120px;transition:height .25s ease}
+body:has(.automatic-hero):not(.past-coastal-hero) header .brand .original-logo{height:100px;max-height:calc(100% - 20px);width:auto;transform:none}
+@media(max-width:700px){body:has(.automatic-hero):not(.past-coastal-hero) header{height:96px}body:has(.automatic-hero):not(.past-coastal-hero) header .brand .original-logo{height:80px;max-height:calc(100% - 16px)}body:has(.automatic-hero):not(.past-coastal-hero) header .nav.open{top:96px}}
+@media(prefers-reduced-motion:reduce){body:has(.automatic-hero):not(.past-coastal-hero) header{transition:none}}
+/* Extend the hero header wash so the fade begins below the menu row. */
+body:has(.automatic-hero):not(.past-coastal-hero) header{height:150px;background:linear-gradient(180deg,#f8f8f3 0%,#f8f8f3 55%,rgba(248,248,243,.65) 75%,rgba(248,248,243,0) 100%)}
+body:has(.automatic-hero):not(.past-coastal-hero) header .brand .original-logo{height:125px;max-height:calc(100% - 24px)}
+@media(max-width:700px){body:has(.automatic-hero):not(.past-coastal-hero) header{height:116px}body:has(.automatic-hero):not(.past-coastal-hero) header .brand .original-logo{height:94px;max-height:calc(100% - 20px)}body:has(.automatic-hero):not(.past-coastal-hero) header .nav.open{top:116px}}
+
+/* Navigation only highlights the current section/page. */
+body:has(.coastal-journey) header .nav a:first-child,body.past-coastal-hero:has(.coastal-journey) header .nav a:first-child{background:transparent;color:#183d3b}
+body:has(.coastal-journey) header .nav a[aria-current=location],body:has(.coastal-journey) header .nav a[aria-current=location]:hover,body.past-coastal-hero:has(.coastal-journey) header .nav a[aria-current=location],header.inner-header nav a[aria-current=page],header.inner-header nav a[aria-current=page]:hover{background:#087f7d;color:#fff}
+body:has(.coastal-journey) header .nav.open a[aria-current=location]{color:#fff;background:#087f7d}
+
+/* Separate the cover wash from the normal-height navigation. */
+body:has(.automatic-hero):not(.past-coastal-hero) header{height:90px;background:transparent;box-shadow:none;backdrop-filter:none}
+body:has(.automatic-hero):not(.past-coastal-hero) header .brand .original-logo{height:72px;max-height:calc(100% - 16px);transform:none}
+.hero-top-fade{position:absolute;left:0;right:0;top:0;height:50%;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(248,248,243,1) 0%,rgba(248,248,243,.94) 18%,rgba(248,248,243,.65) 43%,rgba(248,248,243,.25) 72%,rgba(248,248,243,0) 100%)}
+.automatic-hero .coastal-intro{color:#26494d;text-shadow:0 1px 8px #ffffff80}
+.automatic-hero .coastal-intro>span{border-left-color:#087f7d70}.automatic-hero .coastal-intro>span:last-child{border-right-color:#087f7d70}
+@media(max-width:700px){body:has(.automatic-hero):not(.past-coastal-hero) header{height:76px}body:has(.automatic-hero):not(.past-coastal-hero) header .brand .original-logo{height:60px;max-height:calc(100% - 16px)}body:has(.automatic-hero):not(.past-coastal-hero) header .nav.open{top:76px}}
+/* Pure opaque white across the navbar, then fade to transparent. */
+.hero-top-fade{background:linear-gradient(180deg,#fff 0%,#fff 24%,rgba(255,255,255,.72) 46%,rgba(255,255,255,.3) 72%,rgba(255,255,255,0) 100%)}
+/* Paint the white wash above the dark vignette, below logo and copy. */
+.automatic-hero .hero-top-fade{z-index:4}
+/* Curved white wash: shallower at the centre and deeper at both edges. */
+.automatic-hero .hero-top-fade{height:58%;background:#fff;mask-image:radial-gradient(ellipse 72% 100% at 50% 118%,transparent 0%,transparent 51%,rgba(0,0,0,.22) 65%,rgba(0,0,0,.7) 82%,#000 100%);-webkit-mask-image:radial-gradient(ellipse 72% 100% at 50% 118%,transparent 0%,transparent 51%,rgba(0,0,0,.22) 65%,rgba(0,0,0,.7) 82%,#000 100%)}
+/* Let the curved wash dissolve completely before its rectangular boundary. */
+.automatic-hero .hero-top-fade{background:linear-gradient(180deg,#fff 0%,#fff 45%,rgba(255,255,255,.8) 62%,rgba(255,255,255,.35) 80%,rgba(255,255,255,0) 100%)}
+.automatic-hero .hero-top-fade{opacity:.9}
+/* Keep the top opaque, the middle at 80%, and the bottom transparent. */
+.automatic-hero .hero-top-fade{opacity:1;background:linear-gradient(180deg,rgba(255,255,255,1) 0%,rgba(255,255,255,.8) 50%,rgba(255,255,255,0) 100%)}
+/* One header offset for section anchors, rather than padding plus margin. */
+html:has(.automatic-hero){scroll-padding-top:90px}
+.automatic-hero~section[id]{scroll-margin-top:0}
+body:has(.automatic-hero) header .brand .original-logo,body:has(.automatic-hero):not(.past-coastal-hero) header .brand .original-logo{height:84px;max-height:calc(100% - 6px)}
+body:has(.coastal-journey) header .nav a:first-child:not([aria-current]):hover,body.past-coastal-hero:has(.coastal-journey) header .nav a:first-child:not([aria-current]):hover{background:#087f7d20;color:#087f7d}
+@media(max-width:700px){html:has(.automatic-hero){scroll-padding-top:76px}body:has(.automatic-hero) header .brand .original-logo,body:has(.automatic-hero):not(.past-coastal-hero) header .brand .original-logo{height:70px;max-height:calc(100% - 6px)}}
+/* Larger logo only while the hero is active. */
+body.past-coastal-hero:has(.automatic-hero) header .brand .original-logo{height:72px;max-height:calc(100% - 16px)}
+@media(max-width:700px){body.past-coastal-hero:has(.automatic-hero) header .brand .original-logo{height:60px;max-height:calc(100% - 16px)}}
+/* Add breathing room above the cover logo only. */
+body:has(.automatic-hero):not(.past-coastal-hero) header .brand .original-logo{transform:translateY(8px)}
+@media(max-width:700px){body:has(.automatic-hero):not(.past-coastal-hero) header .brand .original-logo{transform:translateY(6px)}}
+.automatic-hero .hero-top-fade{opacity:1;background:linear-gradient(180deg,rgba(255,255,255,1) 0%,rgba(255,255,255,.5) 50%,rgba(255,255,255,0) 100%)}
+
+/* Hero navigation uses an underline for the current location. */
+body:has(.automatic-hero):not(.past-coastal-hero) header .nav a{border-bottom:2px solid transparent;border-radius:0;padding:11px 13px 9px}
+body:has(.automatic-hero):not(.past-coastal-hero) header .nav a[aria-current=location],body:has(.automatic-hero):not(.past-coastal-hero) header .nav a[aria-current=location]:hover{background:transparent;color:#087f7d;border-bottom-color:#087f7d}
+@media(min-width:701px) and (max-width:1150px){body:has(.automatic-hero):not(.past-coastal-hero) header .nav a{padding:10px 7px 8px}}
+/* Consistent underline-only active navigation across all public pages. */
+body:has(.coastal-journey) header .nav a,header.inner-header nav a{border-bottom:2px solid transparent;border-radius:0}
+body:has(.coastal-journey) header .nav a[aria-current=location],body:has(.coastal-journey) header .nav a[aria-current=location]:hover,body.past-coastal-hero:has(.coastal-journey) header .nav a[aria-current=location],body:has(.coastal-journey) header .nav.open a[aria-current=location],header.inner-header nav a[aria-current=page],header.inner-header nav a[aria-current=page]:hover{background:transparent;color:#087f7d;border-bottom-color:#087f7d}

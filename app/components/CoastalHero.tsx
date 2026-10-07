@@ -48,7 +48,7 @@ export default function CoastalHero() {
       <div className={`hero-logo-film ${hidden?'is-finished':''}`} aria-hidden="true"><video ref={logoVideo} src="/LogoAnimation.mp4" muted playsInline preload="auto" onEnded={()=>setHidden(true)}/></div>
 
       <div className="coastal-image"><video ref={video} src="/Cover_video%20.mp4" muted loop playsInline preload="auto" aria-label="Khetan Ajeya cover video" /></div>
-      <HoverVideoLayer paused={paused}/><div className="coastal-vignette" /><div className="hero-handoff" aria-hidden="true"/>
+      <HoverVideoLayer paused={paused}/><div className="hero-top-fade" aria-hidden="true"/><div className="coastal-vignette" /><div className="hero-handoff" aria-hidden="true"/>
 
       <div className="coastal-caption"><span>01 / COASTAL LIVING</span><h2>A better frame.<br /><em>A wider world.</em></h2></div>
       <a className="coastal-project" href="#systems"><span className="project-dot"/><div><small>OPEN UP TO MORE</small><strong>Life, beautifully framed.</strong><p>Aluminium windows & doors<br />designed around your world.</p></div><ArrowUpRight size={24}/></a>

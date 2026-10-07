@@ -9,12 +9,20 @@ import { ArrowUpRight, ArrowRight, ArrowDown, ChevronLeft, ChevronRight, Downloa
 import { products } from './products';
 function Brand() { return <a className="brand" href="#" aria-label="Ajeya home"><img className="original-logo" src="/brand/ajeya-current-logo.png" alt="Khetan Ajeya — Redefining System Aluminium" width={1924} height={1832}/></a>; }
 export default function Home({latestPosts}:{latestPosts:{slug:string;title:string;excerpt:string;image:string;date:string}[]}) {
+  const [activeSection,setActiveSection]=useState('');
+  useEffect(()=>{
+    let frame=0;
+    const update=()=>{frame=0;const line=(document.querySelector('header')?.getBoundingClientRect().bottom||90)+60;const id=['home','story','systems','difference'].find(id=>{const el=document.getElementById(id);if(!el)return false;const r=el.getBoundingClientRect();return r.top<=line&&r.bottom>line;});setActiveSection(id||'');};
+    const queue=()=>{if(!frame)frame=requestAnimationFrame(update)};
+    update();window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue);
+    return()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',queue);window.removeEventListener('resize',queue)};
+  },[]);
   const [filter,setFilter] = useState('All systems'); const [menu,setMenu] = useState(false); const [selected,setSelected] = useState<typeof products[number] | null>(null); const [faq,setFaq] = useState<number|null>(0); const dialog = useRef<HTMLDialogElement>(null);
   useEffect(()=>{ const observer = new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:0.08}); document.querySelectorAll('.reveal').forEach(el=>observer.observe(el)); return ()=>observer.disconnect(); },[filter]);
   useEffect(()=>{if(selected){dialog.current?.showModal(); document.body.style.overflow='hidden';}else{dialog.current?.close(); document.body.style.overflow='';}return ()=>{document.body.style.overflow='';};},[selected]);
   return <>
     <a className="skip" href="#main">Skip to content</a>
-    <header><div className="header-inner"><Brand/><nav className={menu?'nav open':'nav'} aria-label="Main navigation">{[['Our story','story'],['Our systems','systems'],['Why Ajeya','difference']].map(([label,id])=><a key={id} href={`#${id}`} onClick={()=>setMenu(false)}>{label}</a>)}<a href="/blog">Journal</a><a href="/gallery">Gallery</a><a href="/catalogue">Catalogue <ArrowUpRight size={13}/></a></nav><a className="header-cta" href="/contact">Let’s talk <ArrowUpRight size={17}/></a><button className="menu-toggle" aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></header>
+    <header><div className="header-inner"><Brand/><nav className={menu?'nav open':'nav'} aria-label="Main navigation">{[['Home','home'],['Our story','story'],['Our systems','systems'],['Why Ajeya','difference']].map(([label,id])=><a key={id} aria-current={activeSection===id?"location":undefined} href={`#${id}`} onClick={()=>setMenu(false)}>{label}</a>)}<a href="/blog">Journal</a><a href="/gallery">Gallery</a><a href="/catalogue">Catalogue <ArrowUpRight size={13}/></a></nav><a className="header-cta" href="/contact">Let’s talk <ArrowUpRight size={17}/></a><button className="menu-toggle" aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></header>
     <main id="main">
       <CoastalHero/>
       <DoorSection/>
