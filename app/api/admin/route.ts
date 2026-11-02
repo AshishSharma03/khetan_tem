@@ -8,6 +8,7 @@ export async function POST(req:Request){
  if(!await authenticated())return Response.json({error:'Please log in'},{status:401});
  if(data.action==='logout'){await logout();return Response.json({ok:true});}
  if(data.action==='delete'){if(typeof data.id!=='string')return Response.json({error:'Invalid post'},{status:400});database().prepare('DELETE FROM entries WHERE id=?').run(data.id);return Response.json({ok:true});}
+ if(data.action==='deleteCustomer'){if(typeof data.id!=='string')return Response.json({error:'Invalid customer'},{status:400});database().prepare('DELETE FROM customers WHERE id=?').run(data.id);return Response.json({ok:true});}
  if(data.action==='save'){const entry=validateEntry(data.entry||{});if(!entry)return Response.json({error:'Complete all fields. Use a valid slug, date and uploaded image.'},{status:400});if(entries().some(e=>e.id!==entry.id&&e.slug===entry.slug&&e.kind===entry.kind))return Response.json({error:'This URL slug already exists.'},{status:409});database().prepare('INSERT OR REPLACE INTO entries VALUES (?,?)').run(entry.id,JSON.stringify(entry));return Response.json({ok:true,id:entry.id});}
  return Response.json({error:'Unknown action'},{status:400});
 }

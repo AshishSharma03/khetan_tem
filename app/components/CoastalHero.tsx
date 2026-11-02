@@ -56,6 +56,7 @@ export default function CoastalHero() {
       
       <div className="coastal-bottom"><button className="hero-next-section" aria-label="Scroll down to next section" onClick={()=>{const next=section.current?.nextElementSibling;if(next){const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:window.scrollY+next.getBoundingClientRect().top-90,behavior:reduced?'instant':'smooth'});}}}><span><ArrowDown size={22}/></span><small>SCROLL DOWN</small></button><button className="ambient-toggle" aria-label={paused?"Play hero video":"Pause hero video"} onClick={()=>setPaused(!paused)}>{paused?<Play size={13}/>:<Pause size={13}/>}<span>{paused?"PLAY VIDEO":"PAUSE VIDEO"}</span></button></div>
       <button className="replay-intro" aria-label="Replay logo animation" onClick={()=>setReplay(v=>v+1)}><RotateCcw size={13}/> Replay intro</button>
+      <a className="hero-qr" href="/customer-registration" aria-label="Open the customer registration form"><img src="/api/qr" alt="" width={96} height={96}/><span>Scan to register</span></a>
     </div><div id="aluminium-end" className="journey-end"/>
   </section>;
 }
