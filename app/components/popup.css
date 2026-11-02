@@ -1,0 +1,10 @@
+.site-popup{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:#142e3873}
+.site-popup>div{width:min(400px,100%);padding:30px 26px 24px;border-radius:14px;background:#fff;text-align:center;box-shadow:0 24px 60px #142e3859}
+.site-popup>div>span{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 14px;border-radius:50%;background:#b23a2c;color:#fff;font-size:24px;font-weight:600}
+.site-popup>.is-success>span{background:#087f7d}
+.site-popup h3{margin:0 0 10px;font-size:21px;font-weight:500;color:#202e2b}
+.site-popup>div>p{margin:0 0 22px;font-size:14px;line-height:1.6;color:#50695f}
+.site-popup>div>div{display:flex;justify-content:center;gap:12px}
+.site-popup .site-popup-button{display:block;min-width:120px;min-height:44px;padding:0 24px;border:0;border-radius:6px;background:#b23a2c;color:#fff;font-size:14px;cursor:pointer}
+.site-popup>.is-success .site-popup-button{background:#087f7d}
+.site-popup .site-popup-button.is-quiet{background:#e8efe8;color:#25453e}
