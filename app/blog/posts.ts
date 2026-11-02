@@ -1,3 +1,3 @@
 import {entries} from '../../lib/cms';
 export type {Entry as Post} from '../../lib/cms';
-export function getPosts(){return entries(true).filter(p=>p.kind==='blog');}
+export async function getPosts(){return (await entries()).filter(p=>p.kind==='blog');}

@@ -1,4 +1,4 @@
-import InnerHeader from '../components/InnerHeader';
+import {Download,X} from 'lucide-react';
 import '../inner-pages.css';
 export const metadata={title:'Scan to Register | Khetan Ajeya',robots:{index:false,follow:false}};
-export default function Qr(){return <><InnerHeader/><main className="qr-page qr-display"><span className="editorial-kicker">PARTNER WITH KHETAN AJEYA</span><h1>Scan to<br/><em>register.</em></h1><img src="/api/qr" alt="QR code for the customer registration form" width={320} height={320}/><a href="/customer-registration">Or open the form here ↗</a></main></>}
+export default function Qr(){return <main className="qr-display"><a className="qr-close" href="/" aria-label="Back to home"><X size={22}/></a><img className="qr-logo" src="/brand/ajeya-current-logo.png" alt="Khetan Ajeya" width={1924} height={1832}/><h1>Scan to <em>register.</em></h1><img src="/api/qr" alt="QR code for the customer registration form" width={320} height={320}/><div><a href="/api/qr?download=1" download><Download size={15}/> Download QR</a><a href="/customer-registration">Open the form ↗</a></div></main>}

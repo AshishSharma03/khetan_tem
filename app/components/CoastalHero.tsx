@@ -1,7 +1,7 @@
 'use client';
 import HoverVideoLayer from './HoverVideoLayer';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight, RotateCcw, Pause, Play } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Download } from 'lucide-react';
 
 export default function CoastalHero() {
   const section = useRef<HTMLElement>(null);
@@ -9,13 +9,12 @@ export default function CoastalHero() {
   const [paused, setPaused] = useState(false);
   const logoVideo=useRef<HTMLVideoElement>(null);
   const [hidden,setHidden]=useState(false);
-  const [replay,setReplay]=useState(0);
   useEffect(()=>{
     const el=logoVideo.current;if(!el)return;
     setHidden(false);el.currentTime=0;
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){setHidden(true);return;}
     el.play().catch(()=>{});
-  },[replay]);
+  },[]);
   useEffect(()=>{const el=logoVideo.current;if(!el||hidden)return;if(paused)el.pause();else if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)el.play().catch(()=>{});},[paused,hidden]);
   useEffect(() => {
     setPaused(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -54,9 +53,9 @@ export default function CoastalHero() {
       <a className="coastal-project" href="#systems"><span className="project-dot"/><div><small>OPEN UP TO MORE</small><strong>Life, beautifully framed.</strong><p>Aluminium windows & doors<br />designed around your world.</p></div><ArrowUpRight size={24}/></a>
       <div className="aluminium-story"><span className="detail-kicker">02 / THE FINER DETAIL</span><h2>Quiet precision.<br/><em>Lasting character.</em></h2><p>Get closer to the aluminium profiles<br/>that frame your everyday.</p><a href="#systems">Discover our systems <ArrowUpRight size={19}/></a><div className="detail-material"><span/><div>ALUMINIUM<br/><small>6063 T6 · Strength in every detail</small></div></div></div>
       
-      <div className="coastal-bottom"><button className="hero-next-section" aria-label="Scroll down to next section" onClick={()=>{const next=section.current?.nextElementSibling;if(next){const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:window.scrollY+next.getBoundingClientRect().top-90,behavior:reduced?'instant':'smooth'});}}}><span><ArrowDown size={22}/></span><small>SCROLL DOWN</small></button><button className="ambient-toggle" aria-label={paused?"Play hero video":"Pause hero video"} onClick={()=>setPaused(!paused)}>{paused?<Play size={13}/>:<Pause size={13}/>}<span>{paused?"PLAY VIDEO":"PAUSE VIDEO"}</span></button></div>
-      <button className="replay-intro" aria-label="Replay logo animation" onClick={()=>setReplay(v=>v+1)}><RotateCcw size={13}/> Replay intro</button>
-      <a className="hero-qr" href="/customer-registration" aria-label="Open the customer registration form"><img src="/api/qr" alt="" width={96} height={96}/><span>Scan to register</span></a>
+      <div className="coastal-bottom"><button className="hero-next-section" aria-label="Scroll down to next section" onClick={()=>{const next=section.current?.nextElementSibling;if(next){const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:window.scrollY+next.getBoundingClientRect().top-90,behavior:reduced?'instant':'smooth'});}}}><span><ArrowDown size={22}/></span><small>SCROLL DOWN</small></button></div>
+      <a className="hero-register" href="/customer-registration">Tap to register <ArrowUpRight size={14}/></a>
+      <div className="hero-qr"><a href="/qr" aria-label="Open the QR code full screen"><img src="/api/qr" alt="" width={96} height={96}/></a><div><span>Scan to register</span><a href="/api/qr?download=1" download aria-label="Download QR code"><Download size={13}/></a></div></div>
     </div><div id="aluminium-end" className="journey-end"/>
   </section>;
 }

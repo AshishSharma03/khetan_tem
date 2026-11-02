@@ -8,3 +8,6 @@ reference/
 .env*
 !.env.example
 .data/
+
+# Server keys
+*.pem
