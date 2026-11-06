@@ -10,7 +10,7 @@ import { ArrowUpRight, ArrowRight, ArrowDown, ChevronLeft, ChevronRight, Downloa
 
 import { products } from './products';
 function Brand() { return <a className="brand" href="#" aria-label="Ajeya home"><img className="original-logo" src="/brand/ajeya-current-logo.png" alt="Khetan Ajeya — Redefining System Aluminium" width={1924} height={1832}/></a>; }
-export default function Home({latestPosts}:{latestPosts:{slug:string;title:string;excerpt:string;image:string;date:string}[]}) {
+export default function Home({latestPosts,showQr=true}:{latestPosts:{slug:string;title:string;excerpt:string;image:string;date:string}[];showQr?:boolean}) {
   const [activeSection,setActiveSection]=useState('');
   useEffect(()=>{
     let frame=0;
@@ -26,7 +26,7 @@ export default function Home({latestPosts}:{latestPosts:{slug:string;title:strin
     <a className="skip" href="#main">Skip to content</a>
     <header><div className="header-inner"><Brand/><nav className={menu?'nav open':'nav'} aria-label="Main navigation">{[['Home','home'],['Our story','story'],['Our systems','systems'],['Why Ajeya','difference']].map(([label,id])=><a key={id} aria-current={activeSection===id?"location":undefined} href={`#${id}`} onClick={()=>setMenu(false)}>{label}</a>)}<a href="/blog">Blog</a><a href="/gallery">Gallery</a><a href="/catalogue">Catalogue <ArrowUpRight size={13}/></a></nav><a className="header-cta" href="/contact">Let’s talk <ArrowUpRight size={17}/></a><button className="menu-toggle" aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></header>
     <main id="main">
-      <CoastalHero/>
+      <CoastalHero showQr={showQr}/>
       <DoorSection/>
       <section id="systems" className="systems section-wrap"><div className="section-heading reveal"><div><div className="eyebrow"><span/> THE SYSTEM RANGE</div><h2>Find the right opening.</h2></div><p>Six systems. Sliding and casement options.<br/>Select a profile to see its technical details.</p></div><div className="collection-bar"><div className="filters" role="group" aria-label="Filter systems">{['All systems','Sliding','Casement'].map(f=><button key={f} aria-pressed={filter===f} className={filter===f?'selected':''} onClick={()=>setFilter(f)}>{f}{f==='All systems'&&<sup>06</sup>}</button>)}</div><span className="collection-count">THE ARCHITECTURE COLLECTION</span></div><div className="product-grid">{products.filter(p=>filter==='All systems'||p.category===filter).map((p,i)=><button key={p.image} className="product-card reveal" onClick={()=>setSelected(p)}><div className="product-image"><img src={`/images/${p.image}.webp`} alt={`${p.size}mm ${p.name} architectural inspiration`} loading="lazy"/><span className="product-category">{p.category} system</span><span className="product-arrow"><ArrowUpRight size={23}/></span></div><div className="product-info"><div><span className="product-number">{p.size}<small>mm</small></span><h3>{p.name}</h3></div><span className="product-index">0{products.indexOf(p)+1}</span></div></button>)}</div><a className="text-link catalogue-link" href="/catalogue">Explore the complete catalogue <Download size={17}/></a></section>
       <DifferenceWheel/>

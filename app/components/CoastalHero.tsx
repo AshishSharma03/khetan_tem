@@ -3,7 +3,7 @@ import HoverVideoLayer from './HoverVideoLayer';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Download } from 'lucide-react';
 
-export default function CoastalHero() {
+export default function CoastalHero({showQr=true}:{showQr?:boolean}) {
   const section = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
@@ -54,8 +54,8 @@ export default function CoastalHero() {
       <div className="aluminium-story"><span className="detail-kicker">02 / THE FINER DETAIL</span><h2>Quiet precision.<br/><em>Lasting character.</em></h2><p>Get closer to the aluminium profiles<br/>that frame your everyday.</p><a href="#systems">Discover our systems <ArrowUpRight size={19}/></a><div className="detail-material"><span/><div>ALUMINIUM<br/><small>6063 T6 · Strength in every detail</small></div></div></div>
       
       <div className="coastal-bottom"><button className="hero-next-section" aria-label="Scroll down to next section" onClick={()=>{const next=section.current?.nextElementSibling;if(next){const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:window.scrollY+next.getBoundingClientRect().top-90,behavior:reduced?'instant':'smooth'});}}}><span><ArrowDown size={22}/></span><small>SCROLL DOWN</small></button></div>
-      <a className="hero-register" href="/customer-registration">Tap to register <ArrowUpRight size={14}/></a>
-      <div className="hero-qr"><a href="/qr" aria-label="Open the QR code full screen"><img src="/api/qr" alt="" width={96} height={96}/></a><div><span>Scan to register</span><a href="/api/qr?download=1" download aria-label="Download QR code"><Download size={13}/></a></div></div>
+      {showQr&&<><a className="hero-register" href="/customer-registration">Tap to register <ArrowUpRight size={14}/></a>
+      <div className="hero-qr"><a href="/qr" aria-label="Open the QR code full screen"><img src="/api/qr" alt="" width={96} height={96}/></a><div><span>Scan to register</span><a href="/api/qr?download=1" download aria-label="Download QR code"><Download size={13}/></a></div></div></>}
     </div><div id="aluminium-end" className="journey-end"/>
   </section>;
 }

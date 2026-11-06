@@ -10,8 +10,13 @@ export async function entries():Promise<Entry[]>{
  try{const res=await fetch(backendUrl+'/api/public/entries',{cache:'no-store',signal:AbortSignal.timeout(5000)});if(!res.ok)throw Error(`API ${res.status}`);return await res.json();}
  catch(e){console.error('Could not load posts',e);return fallback();}
 }
-export async function adminData():Promise<{entries:Entry[];customers:Customer[]}|null>{
+export async function adminData():Promise<{entries:Entry[];customers:Customer[];qrEnabled:boolean}|null>{
  const token=(await cookies()).get('ajeya_admin')?.value;if(!token)return null;
  try{const res=await fetch(backendUrl+'/api/admin/data',{cache:'no-store',headers:{Cookie:`ajeya_admin=${token}`},signal:AbortSignal.timeout(5000)});return res.ok?await res.json():null;}
  catch(e){console.error('Could not load admin data',e);return null;}
+}
+// Public QR/registration switch, controlled from the admin. Defaults to on if the API is unreachable.
+export async function publicConfig():Promise<{qrEnabled:boolean}>{
+ try{const res=await fetch(backendUrl+'/api/public/config',{cache:'no-store',signal:AbortSignal.timeout(5000)});if(!res.ok)throw Error();return await res.json();}
+ catch{return {qrEnabled:true};}
 }

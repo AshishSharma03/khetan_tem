@@ -95,8 +95,10 @@ function readBody(req,limit){
 }
 async function readJson(req){return JSON.parse((await readBody(req,JSON_LIMIT)).toString('utf8'));}
 
+const qrEnabled=()=>{const r=db.prepare('SELECT value FROM settings WHERE key=?').get('qr_enabled');return !r||r.value!=='0';};
 async function handleLead(req,res){
  if(req.headers.origin&&!allowedOrigin(req))return send(res,403,{error:'Invalid origin'});
+ if(!qrEnabled())return send(res,403,{error:'Customer registration is currently closed.'});
  const data=await readJson(req);
  if(data.website)return send(res,200,{ok:true}); // honeypot: bots fill the hidden field
  const lead=validateLead(data);
@@ -115,6 +117,7 @@ async function handleAdmin(req,res){
  }
  if(!authenticated(req))return send(res,401,{error:'Please log in'});
  if(data.action==='logout'){db.prepare('DELETE FROM sessions WHERE token=?').run(digest(sessionToken(req)));return send(res,200,{ok:true},{'Set-Cookie':cookie('',0)});}
+ if(data.action==='setQr'){db.prepare('INSERT OR REPLACE INTO settings VALUES (?,?)').run('qr_enabled',data.enabled===false?'0':'1');return send(res,200,{ok:true,qrEnabled:data.enabled!==false});}
  if(data.action==='delete'){if(typeof data.id!=='string')return send(res,400,{error:'Invalid post'});db.prepare('DELETE FROM entries WHERE id=?').run(data.id);return send(res,200,{ok:true});}
  if(data.action==='deleteCustomer'){if(typeof data.id!=='string')return send(res,400,{error:'Invalid customer'});db.prepare('DELETE FROM leads WHERE id=?').run(data.id);return send(res,200,{ok:true});}
  if(data.action==='save'){
@@ -149,7 +152,8 @@ http.createServer(async(req,res)=>{
   if(req.method==='GET'){
    if(pathname==='/health')return send(res,200,{ok:true});
    if(pathname==='/api/public/entries')return send(res,200,allEntries().filter(e=>e.published));
-   if(pathname==='/api/admin/data')return authenticated(req)?send(res,200,{entries:allEntries(),customers:allLeads()},{'Cache-Control':'no-store'}):send(res,401,{error:'Please log in'});
+   if(pathname==='/api/public/config')return send(res,200,{qrEnabled:qrEnabled()},{'Cache-Control':'no-store'});
+   if(pathname==='/api/admin/data')return authenticated(req)?send(res,200,{entries:allEntries(),customers:allLeads(),qrEnabled:qrEnabled()},{'Cache-Control':'no-store'}):send(res,401,{error:'Please log in'});
    if(pathname.startsWith('/api/media/'))return handleMedia(res,pathname.slice(11));
   }
   if(req.method==='POST'){
