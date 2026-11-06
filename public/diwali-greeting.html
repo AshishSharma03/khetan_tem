@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Diwali from Khetan Ajeya | Aluminium Windows & Doors</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Fonts */
+        .font-script { font-family: 'Great Vibes', cursive; }
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        .font-poppins { font-family: 'Poppins', sans-serif; }
+
+        /* Rich Diwali Background & Canvas Layering */
+        body {
+            background: radial-gradient(circle at 50% 25%, #7a091c 0%, #40000a 45%, #180004 90%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* Ambient Pulsing Glow */
+        @keyframes subtlePulse {
+            0%, 100% { transform: scale(1); opacity: 0.85; filter: drop-shadow(0 0 25px rgba(255, 170, 0, 0.4)); }
+            50% { transform: scale(1.06); opacity: 1; filter: drop-shadow(0 0 55px rgba(255, 110, 0, 0.7)); }
+        }
+
+        /* Flame Realistic Flicker & Morphing */
+        @keyframes flameFlicker {
+            0% { transform: scale(1) rotate(-1.5deg); filter: drop-shadow(0 0 15px #ffbd2e) drop-shadow(0 0 35px #ff5900); }
+            20% { transform: scale(1.06, 1.14) rotate(1deg); filter: drop-shadow(0 0 22px #ffcb3d) drop-shadow(0 0 50px #ff3b00); }
+            40% { transform: scale(0.96, 0.92) rotate(-2deg); filter: drop-shadow(0 0 12px #ffa000) drop-shadow(0 0 30px #ff2200); }
+            60% { transform: scale(1.08, 1.1) rotate(1.5deg); filter: drop-shadow(0 0 20px #ffe066) drop-shadow(0 0 45px #ff5500); }
+            80% { transform: scale(0.98, 1.04) rotate(-1deg); filter: drop-shadow(0 0 16px #ffd54f) drop-shadow(0 0 38px #ff4400); }
+            100% { transform: scale(1) rotate(-1.5deg); filter: drop-shadow(0 0 15px #ffbd2e) drop-shadow(0 0 35px #ff5900); }
+        }
+
+        @keyframes rotateClockwise {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes rotateCounter {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        @keyframes swayGarland {
+            0%, 100% { transform: rotate(-3.5deg); }
+            50% { transform: rotate(3.5deg); }
+        }
+
+        .animate-sway {
+            transform-origin: top center;
+            animation: swayGarland 5s ease-in-out infinite;
+        }
+
+        .animate-mandala-outer {
+            animation: rotateClockwise 75s linear infinite;
+        }
+
+        .animate-mandala-inner {
+            animation: rotateCounter 45s linear infinite;
+        }
+
+        .flame-animation {
+            animation: flameFlicker 0.28s infinite alternate ease-in-out;
+            transform-origin: bottom center;
+        }
+
+        .glow-pulse {
+            animation: subtlePulse 4s ease-in-out infinite;
+        }
+
+        /* Sparkling Gold Text Animation */
+        .gold-shimmer {
+            background: linear-gradient(135deg, #fff3c4 0%, #ffdf79 20%, #ffb300 40%, #ff8f00 60%, #fff8e1 80%, #ffd54f 100%);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShine 3.5s linear infinite;
+            filter: drop-shadow(0 2px 10px rgba(255, 160, 0, 0.3));
+        }
+
+        @keyframes goldShine {
+            0% { background-position: 0% center; }
+            100% { background-position: 250% center; }
+        }
+
+        /* Dynamic Glassmorphism Styling */
+        .glass-panel {
+            background: rgba(40, 3, 10, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 215, 0, 0.28);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 235, 150, 0.2);
+        }
+
+        .glass-button {
+            background: linear-gradient(135deg, rgba(255, 179, 0, 0.25) 0%, rgba(216, 67, 21, 0.35) 100%);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-button:hover {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.45) 0%, rgba(230, 81, 0, 0.55) 100%);
+            border-color: rgba(255, 235, 150, 0.8);
+            box-shadow: 0 0 20px rgba(255, 179, 0, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #180004; }
+        ::-webkit-scrollbar-thumb { background: #ffb300; border-radius: 3px; }
+    </style>
+</head>
+<body class="font-poppins flex flex-col justify-between items-center relative min-h-screen">
+
+    <!-- Interactive Canvas Layer for Fireworks & Bokeh particles -->
+    <canvas id="fireworksCanvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
+
+    <!-- Top Decorative Hanging Lanterns & Lights -->
+    <div class="absolute top-0 left-0 right-0 z-20 flex justify-between px-3 md:px-14 pointer-events-none opacity-95">
+        <!-- Hanging Lantern 1 -->
+        <div class="flex flex-col items-center animate-sway" style="animation-delay: 0s;">
+            <div class="w-0.5 h-16 md:h-28 bg-gradient-to-b from-yellow-800 via-amber-400 to-yellow-200"></div>
+            <svg width="34" height="34" viewBox="0 0 24 24" class="drop-shadow-[0_0_12px_#ffca28]">
+                <path d="M12 2L15 7L21 8L16.5 12.5L18 19L12 15.5L6 19L7.5 12.5L3 8L9 7L12 2Z" fill="#FFC107" stroke="#FFE082" stroke-width="0.5"/>
+            </svg>
+        </div>
+        <!-- Hanging Diya 2 -->
+        <div class="flex flex-col items-center animate-sway hidden sm:flex" style="animation-delay: 0.9s;">
+            <div class="w-0.5 h-12 md:h-20 bg-gradient-to-b from-yellow-800 via-amber-400 to-yellow-200"></div>
+            <div class="w-4 h-4 rounded-full bg-amber-400 shadow-[0_0_14px_#ffca28] border border-yellow-200"></div>
+        </div>
+        <!-- Hanging Light 3 -->
+        <div class="flex flex-col items-center animate-sway" style="animation-delay: 0.4s;">
+            <div class="w-0.5 h-20 md:h-32 bg-gradient-to-b from-yellow-800 via-amber-400 to-yellow-200"></div>
+            <svg width="38" height="38" viewBox="0 0 24 24" class="drop-shadow-[0_0_16px_#ff9800]">
+                <path d="M12 2C12 2 4 10 4 15C4 18.866 7.58172 22 12 22C16.4183 22 20 18.866 20 15C20 10 12 2 12 2Z" fill="url(#topDiyaGrad1)"/>
+                <circle cx="12" cy="14" r="3.5" fill="#FFF8E1"/>
+                <defs>
+                    <radialGradient id="topDiyaGrad1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(12 14) rotate(90) scale(9)">
+                        <stop stop-color="#FFF8E1"/>
+                        <stop offset="0.5" stop-color="#FF9800"/>
+                        <stop offset="1" stop-color="#D84315"/>
+                    </radialGradient>
+                </defs>
+            </svg>
+        </div>
+        <!-- Hanging Center Lantern -->
+        <div class="flex flex-col items-center animate-sway" style="animation-delay: 1.3s;">
+            <div class="w-0.5 h-24 md:h-40 bg-gradient-to-b from-yellow-800 via-amber-400 to-yellow-200"></div>
+            <div class="relative flex items-center justify-center">
+                <div class="w-10 h-10 rounded-full bg-amber-500/30 blur-sm absolute"></div>
+                <svg width="44" height="44" viewBox="0 0 24 24" class="drop-shadow-[0_0_20px_#ffc107]">
+                    <path d="M12 2L15 8L21 9L16.5 13.5L18 20L12 16.5L6 20L7.5 13.5L3 9L9 8L12 2Z" fill="url(#starGradCenter)"/>
+                    <defs>
+                        <linearGradient id="starGradCenter" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#FFF59D"/>
+                            <stop offset="50%" stop-color="#FFB300"/>
+                            <stop offset="100%" stop-color="#E65100"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+        <!-- Hanging Light 5 -->
+        <div class="flex flex-col items-center animate-sway" style="animation-delay: 0.3s;">
+            <div class="w-0.5 h-20 md:h-32 bg-gradient-to-b from-yellow-800 via-amber-400 to-yellow-200"></div>
+            <svg width="38" height="38" viewBox="0 0 24 24" class="drop-shadow-[0_0_16px_#ff9800]">
+                <path d="M12 2C12 2 4 10 4 15C4 18.866 7.58172 22 12 22C16.4183 22 20 18.866 20 15C20 10 12 2 12 2Z" fill="url(#topDiyaGrad2)"/>
+                <circle cx="12" cy="14" r="3.5" fill="#FFF8E1"/>
+                <defs>
+                    <radialGradient id="topDiyaGrad2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(12 14) rotate(90) scale(9)">
+                        <stop stop-color="#FFF8E1"/>
+                        <stop offset="0.5" stop-color="#FF9800"/>
+                        <stop offset="1" stop-color="#D84315"/>
+                    </radialGradient>
+                </defs>
+            </svg>
+        </div>
+        <!-- Hanging Diya 6 -->
+        <div class="flex flex-col items-center animate-sway hidden sm:flex" style="animation-delay: 0.7s;">
+            <div class="w-0.5 h-12 md:h-20 bg-gradient-to-b from-yellow-800 via-amber-400 to-yellow-200"></div>
+            <div class="w-4 h-4 rounded-full bg-amber-400 shadow-[0_0_14px_#ffca28] border border-yellow-200"></div>
+        </div>
+        <!-- Hanging Lantern 7 -->
+        <div class="flex flex-col items-center animate-sway" style="animation-delay: 0.5s;">
+            <div class="w-0.5 h-16 md:h-28 bg-gradient-to-b from-yellow-800 via-amber-400 to-yellow-200"></div>
+            <svg width="34" height="34" viewBox="0 0 24 24" class="drop-shadow-[0_0_12px_#ffca28]">
+                <path d="M12 2L15 7L21 8L16.5 12.5L18 19L12 15.5L6 19L7.5 12.5L3 8L9 7L12 2Z" fill="#FFC107" stroke="#FFE082" stroke-width="0.5"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Header Toolbar -->
+    <header class="w-full max-w-6xl px-4 sm:px-6 pt-5 sm:pt-6 flex flex-wrap justify-between items-center gap-3 z-30">
+        <a href="https://www.khetanajeya.com/" target="_blank" rel="noopener noreferrer" class="flex items-center min-w-0 shrink-0" aria-label="Khetan Ajeya">
+            <span class="relative inline-flex items-center justify-center px-3 py-1.5 rounded-lg" style="background:linear-gradient(145deg,#ffffff,#fff4e0);box-shadow:0 4px 14px rgba(0,0,0,0.3),0 0 0 1px rgba(255,210,120,0.65)">
+                <img src="/brand/ajeya-hd-transparent.png" alt="Khetan Ajeya" class="h-6 sm:h-8 w-auto" />
+            </span>
+        </a>
+    </header>
+
+    <!-- Main Content Stage -->
+    <main class="w-full max-w-4xl px-4 py-6 flex flex-col items-center justify-center text-center z-20 my-auto">
+
+        <!-- Multi-Layer Mandala & Interactive Diya Display -->
+        <div class="relative flex items-center justify-center w-full max-w-lg my-2">
+
+            <!-- Radiant Background Glow -->
+            <div class="absolute w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-full bg-amber-500/20 blur-3xl glow-pulse pointer-events-none"></div>
+
+            <!-- Outer Rotating Mandala Artwork -->
+            <svg class="w-72 h-72 md:w-96 md:h-96 text-amber-500/30 animate-mandala-outer pointer-events-none select-none" viewBox="0 0 200 200" fill="currentColor">
+                <g transform="translate(100,100)">
+                    <circle r="96" fill="none" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 3"/>
+                    <circle r="85" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                    <circle r="70" fill="none" stroke="currentColor" stroke-width="0.75"/>
+                    <!-- 16 Outer Petal Ornaments -->
+                    <g id="outerPetals">
+                        <path d="M 0,-85 C 12,-60 12,-30 0,0 C -12,-30 -12,-60 0,-85 Z" opacity="0.6"/>
+                        <path d="M 0,-85 C 12,-60 12,-30 0,0 C -12,-30 -12,-60 0,-85 Z" transform="rotate(22.5)" opacity="0.6"/>
+                        <path d="M 0,-85 C 12,-60 12,-30 0,0 C -12,-30 -12,-60 0,-85 Z" transform="rotate(45)" opacity="0.6"/>
+                        <path d="M 0,-85 C 12,-60 12,-30 0,0 C -12,-30 -12,-60 0,-85 Z" transform="rotate(67.5)" opacity="0.6"/>
+                        <path d="M 0,-85 C 12,-60 12,-30 0,0 C -12,-30 -12,-60 0,-85 Z" transform="rotate(90)" opacity="0.6"/>
+                        <path d="M 0,-85 C 12,-60 12,-30 0,0 C -12,-30 -12,-60 0,-85 Z" transform="rotate(112.5)" opacity="0.6"/>
+                        <path d="M 0,-85 C 12,-60 12,-30 0,0 C -12,-30 -12,-60 0,-85 Z" transform="rotate(135)" opacity="0.6"/>
+                        <path d="M 0,-85 C 12,-60 12,-30 0,0 C -12,-30 -12,-60 0,-85 Z" transform="rotate(157.5)" opacity="0.6"/>
+                        <path d="M 0,-85 C 12,-60 12,-30 0,0 C -12,-30 -12,-60 0,-85 Z" transform="rotate(180)" opacity="0.6"/>
+                        <path d="M 0,-85 C 12,-60 12,-30 0,0 C -12,-30 -12,-60 0,-85 Z" transform="rotate(202.5)" opacity="0.6"/>
+                        <path d="M 0,-85 C 12,-60 12,-30 0,0 C -12,-30 -12,-60 0,-85 Z" transform="rotate(225)" opacity="0.6"/>
+                        <path d="M 0,-85 C 12,-60 12,-30 0,0 C -12,-30 -12,-60 0,-85 Z" transform="rotate(247.5)" opacity="0.6"/>
+                        <path d="M 0,-85 C 12,-60 12,-30 0,0 C -12,-30 -12,-60 0,-85 Z" transform="rotate(270)" opacity="0.6"/>
+                        <path d="M 0,-85 C 12,-60 12,-30 0,0 C -12,-30 -12,-60 0,-85 Z" transform="rotate(292.5)" opacity="0.6"/>
+                        <path d="M 0,-85 C 12,-60 12,-30 0,0 C -12,-30 -12,-60 0,-85 Z" transform="rotate(315)" opacity="0.6"/>
+                        <path d="M 0,-85 C 12,-60 12,-30 0,0 C -12,-30 -12,-60 0,-85 Z" transform="rotate(337.5)" opacity="0.6"/>
+                    </g>
+                </g>
+            </svg>
+
+            <!-- Inner Counter-Rotating Mandala Ring -->
+            <svg class="absolute w-52 h-52 md:w-72 md:h-72 text-amber-300/40 animate-mandala-inner pointer-events-none select-none" viewBox="0 0 160 160" fill="currentColor">
+                <g transform="translate(80,80)">
+                    <circle r="68" fill="none" stroke="currentColor" stroke-width="1"/>
+                    <polygon points="0,-65 15,-20 65,0 15,20 0,65 -15,20 -65,0 -15,-20" opacity="0.5"/>
+                    <polygon points="0,-65 15,-20 65,0 15,20 0,65 -15,20 -65,0 -15,-20" transform="rotate(45)" opacity="0.5"/>
+                </g>
+            </svg>
+
+            <!-- Central Animated Diya Component (Interactive) -->
+            <div class="absolute flex flex-col items-center justify-center cursor-pointer group" onclick="tapDiyaBurst(event)">
+
+                <!-- Dual Layer Dynamic Flame -->
+                <div class="relative flex items-center justify-center mb-[-16px] z-10 transition-transform duration-300 group-hover:scale-110">
+                    <!-- Outer Flame Glow Field -->
+                    <div class="w-12 h-20 bg-amber-400/80 rounded-full blur-md flame-animation absolute"></div>
+
+                    <!-- Primary SVG Flickering Flame -->
+                    <svg class="w-14 h-24 flame-animation relative z-10" viewBox="0 0 50 90">
+                        <!-- Flame Tip Flare -->
+                        <path d="M25 0 C38 28 52 52 25 90 C-2 52 12 28 25 0 Z" fill="url(#flameOuterGrad)"/>
+                        <!-- Inner Flame Heart -->
+                        <path d="M25 22 C32 42 42 60 25 86 C8 60 18 42 25 22 Z" fill="url(#flameInnerGrad)"/>
+                        <!-- Pure White High Heat Center -->
+                        <ellipse cx="25" cy="72" rx="4.5" ry="11" fill="#FFFFFF" opacity="0.95"/>
+
+                        <defs>
+                            <linearGradient id="flameOuterGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#FFF59D"/>
+                                <stop offset="35%" stop-color="#FFB300"/>
+                                <stop offset="75%" stop-color="#FF3D00"/>
+                                <stop offset="100%" stop-color="#B71C1C"/>
+                            </linearGradient>
+                            <linearGradient id="flameInnerGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="45%" stop-color="#FFF176"/>
+                                <stop offset="100%" stop-color="#FF9800"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+                <!-- Handcrafted Detailed Diya Body SVG -->
+                <svg class="w-60 md:w-72 drop-shadow-[0_18px_30px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:scale-105" viewBox="0 0 220 110">
+                    <!-- Outer Golden Rim Accent -->
+                    <path d="M10 32 C 45 105, 175 105, 210 32 C 155 50, 65 50, 10 32 Z" fill="url(#diyaBodyGradient)" stroke="#FFD700" stroke-width="1.8"/>
+
+                    <!-- Upper Rim Oval Lip -->
+                    <ellipse cx="110" cy="32" rx="100" ry="16" fill="url(#diyaRimGradient)" stroke="#FFA000" stroke-width="1.2"/>
+
+                    <!-- Reservoir Dark Oil Shadow -->
+                    <ellipse cx="110" cy="33" rx="84" ry="10" fill="#420600"/>
+                    <ellipse cx="110" cy="33" rx="68" ry="7" fill="#ff7700" opacity="0.75" class="glow-pulse"/>
+
+                    <!-- Royal Filigree Carvings & Patterns -->
+                    <path d="M110 48 C 98 70, 88 78, 75 88" fill="none" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M110 48 C 122 70, 132 78, 145 88" fill="none" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M110 48 C 100 75, 95 85, 90 94" fill="none" stroke="#FFE082" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M110 48 C 120 75, 125 85, 130 94" fill="none" stroke="#FFE082" stroke-width="1.5" stroke-linecap="round"/>
+
+                    <!-- Center Flower Emblem -->
+                    <path d="M110 42 C 100 58, 100 75, 110 92 C 120 75, 120 58, 110 42 Z" fill="url(#diyaCenterEmblem)" stroke="#FFF8E1" stroke-width="1"/>
+                    <circle cx="110" cy="67" r="3.5" fill="#FFFFFF"/>
+                    <circle cx="110" cy="67" r="7" fill="none" stroke="#FFD700" stroke-width="1"/>
+
+                    <defs>
+                        <linearGradient id="diyaBodyGradient" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#9A1515"/>
+                            <stop offset="40%" stop-color="#5B0505"/>
+                            <stop offset="100%" stop-color="#230002"/>
+                        </linearGradient>
+                        <linearGradient id="diyaRimGradient" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#FFC107"/>
+                            <stop offset="30%" stop-color="#FFE082"/>
+                            <stop offset="70%" stop-color="#FFB300"/>
+                            <stop offset="100%" stop-color="#E65100"/>
+                        </linearGradient>
+                        <linearGradient id="diyaCenterEmblem" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#FFD700"/>
+                            <stop offset="100%" stop-color="#FF6F00"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+
+                <!-- Ground Rangoli Shadow Base -->
+                <ellipse cx="110" cy="102" rx="80" ry="7" fill="#000" opacity="0.6" class="blur-md"/>
+            </div>
+        </div>
+
+        <!-- Typography Heading Banner -->
+        <div class="mt-4 space-y-1 z-20">
+            <h2 class="font-cinzel text-xs md:text-sm tracking-[0.45em] text-amber-300 uppercase font-bold">Wishing You &amp; Your Family</h2>
+            <h1 class="font-script text-6xl sm:text-7xl md:text-8xl gold-shimmer py-1 leading-none drop-shadow-lg">Happy Diwali</h1>
+            <p id="greetingSubtitle" class="font-poppins text-xs sm:text-sm md:text-base text-amber-100/90 font-light max-w-xl mx-auto tracking-wide leading-relaxed px-2">
+                May the festival of lights brighten your life with happiness, prosperity, good health, and eternal joy.
+            </p>
+        </div>
+
+        <!-- Khetan Ajeya Brand & Share -->
+        <div class="w-full max-w-lg mt-6 glass-panel rounded-2xl p-6 sm:p-7 shadow-2xl border border-amber-500/35 relative overflow-hidden">
+            <!-- Decorative Inner Corner Accents -->
+            <div class="absolute top-2 left-2 text-amber-400/40 text-xs"><i class="fa-solid fa-star"></i></div>
+            <div class="absolute top-2 right-2 text-amber-400/40 text-xs"><i class="fa-solid fa-star"></i></div>
+
+            <div class="flex justify-center">
+                <span class="relative inline-flex items-center justify-center px-7 py-4 rounded-2xl" style="background:linear-gradient(145deg,#ffffff,#fff4e0);box-shadow:0 12px 30px rgba(0,0,0,0.38),0 0 0 1px rgba(255,210,120,0.65),0 0 28px rgba(255,170,60,0.4)">
+                    <img src="/brand/ajeya-hd-transparent.png" alt="Khetan Ajeya" class="h-12 sm:h-14 w-auto" />
+                </span>
+            </div>
+            <p class="font-cinzel text-[11px] sm:text-xs tracking-[0.3em] text-amber-200 uppercase mt-3">Aluminium Windows &amp; Doors</p>
+            <p class="font-poppins text-xs sm:text-sm text-amber-100/80 mt-2 max-w-sm mx-auto leading-relaxed">Engineered aluminium. Extraordinary possibilities. Wishing you a radiant Diwali from all of us at Khetan Ajeya.</p>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 mt-5">
+                <a href="https://www.khetanajeya.com/" target="_blank" rel="noopener noreferrer"
+                   class="flex-1 py-3.5 rounded-[2px] bg-gradient-to-b from-amber-300 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-[#3a0b00] font-semibold text-xs sm:text-sm uppercase tracking-[0.15em] transition border border-amber-200/70 shadow-[0_6px_18px_rgba(255,160,0,0.28)] active:translate-y-px flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Explore
+                </a>
+                <button onclick="triggerAutoFireworks()"
+                        class="py-3.5 px-5 rounded-[2px] glass-button text-amber-100 font-semibold text-xs sm:text-sm uppercase tracking-[0.15em] flex items-center justify-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-rocket text-amber-400"></i> Launch Rocket
+                </button>
+            </div>
+        </div>
+
+        <!-- Click Interactive Hint -->
+        <p class="text-xs text-amber-300/70 mt-5 flex items-center justify-center gap-2 tracking-wide">
+            <i class="fa-solid fa-sparkles text-amber-400 animate-pulse"></i>
+            Tap anywhere on screen or click the Diya for fireworks explosions!
+        </p>
+
+    </main>
+
+    <!-- Footer Branding Section -->
+    <footer class="w-full py-4 text-center z-20 border-t border-amber-500/20 glass-panel mt-auto">
+        <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center text-xs text-amber-200/90 gap-2">
+            <p class="font-poppins">✨ Wishing you a prosperous &amp; safe Deepavali ✨</p>
+            <div class="font-poppins font-medium flex flex-wrap items-center justify-center gap-1">
+                <span>Visit:</span>
+                <a href="https://www.khetanajeya.com/" target="_blank" rel="noopener noreferrer"
+                   class="text-amber-400 hover:text-amber-200 font-bold underline decoration-amber-500/60 hover:decoration-amber-300 transition-colors">
+                    khetanajeya.com
+                </a>
+                <span class="mx-1">|</span>
+                <span>Card By:</span>
+                <a href="https://www.khetanajeya.com/" target="_blank" rel="noopener noreferrer"
+                   class="text-amber-400 hover:text-amber-200 font-bold underline decoration-amber-500/60 hover:decoration-amber-300 transition-colors">
+                    khetanajeya.com
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Overlay -->
+    <div id="toast" class="fixed bottom-16 left-1/2 transform -translate-x-1/2 glass-panel border border-amber-400/80 text-amber-100 px-5 py-2.5 rounded-full text-xs sm:text-sm opacity-0 transition-all duration-300 pointer-events-none z-50 flex items-center gap-2.5 shadow-2xl">
+        <i class="fa-solid fa-circle-check text-amber-400 text-base"></i>
+        <span id="toastMsg">Wish Copied to Clipboard!</span>
+    </div>
+
+    <!-- JavaScript Logic: Canvas Fireworks + Audio Synth + Link Sharing -->
+    <script>
+        /* -------------------------------------------------------------
+           1. Dynamic Canvas Fireworks Engine with Physics & Sparkles
+        ------------------------------------------------------------- */
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        // Ambient Background Floating Sparks (Bokeh)
+        class BokehSpark {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height + height * 0.1;
+                this.radius = Math.random() * 2.8 + 0.6;
+                this.speedY = Math.random() * 0.45 + 0.15;
+                this.speedX = (Math.random() - 0.5) * 0.35;
+                this.alpha = Math.random() * 0.75 + 0.2;
+                this.pulseSpeed = Math.random() * 0.03 + 0.008;
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+                this.alpha += Math.sin(Date.now() * this.pulseSpeed) * 0.015;
+
+                if (this.y < -15 || this.alpha <= 0) {
+                    this.reset();
+                    this.y = height + 15;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, Math.min(1, this.alpha));
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#ffca28';
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = '#ffa000';
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Firework Rocket & Explosive Spark Particle Physics
+        class FireworkSpark {
+            constructor(x, y, color = null) {
+                this.x = x;
+                this.y = y;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6.5 + 1.8;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.gravity = 0.045;
+                this.friction = 0.955;
+                this.radius = Math.random() * 3.2 + 1;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.02 + 0.012;
+
+                const vibrantColors = ['#FFD700', '#FF9800', '#FF3D00', '#FFF59D', '#FF4081', '#7C4DFF', '#00E676', '#FFFFFF'];
+                this.color = color || vibrantColors[Math.floor(Math.random() * vibrantColors.length)];
+            }
+            update() {
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                if (this.alpha <= 0) return;
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        const bokehSparks = Array.from({ length: 75 }, () => new BokehSpark());
+        let fireworkParticles = [];
+
+        function renderCanvasAnimation() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Draw Floating Background Bokeh
+            bokehSparks.forEach(spark => {
+                spark.update();
+                spark.draw();
+            });
+
+            // Draw Active Firework Explosions
+            for (let i = fireworkParticles.length - 1; i >= 0; i--) {
+                const p = fireworkParticles[i];
+                p.update();
+                p.draw();
+                if (p.alpha <= 0) {
+                    fireworkParticles.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(renderCanvasAnimation);
+        }
+        renderCanvasAnimation();
+
+        // Launch Burst on Tap/Click
+        window.addEventListener('click', (e) => {
+            if (e.target.closest('input') || e.target.closest('button') || e.target.closest('a')) return;
+            createExplosion(e.clientX, e.clientY);
+        });
+
+        function createExplosion(x, y, count = 45) {
+            const colors = ['#FFD700', '#FF9800', '#FF3D00', '#FFF59D', '#FFB74D'];
+            const chosenColor = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < count; i++) {
+                fireworkParticles.push(new FireworkSpark(x, y, chosenColor));
+            }
+        }
+
+        function tapDiyaBurst(e) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 3;
+            createExplosion(centerX, centerY, 60);
+        }
+
+        /* Audio-reactive firework show: plays the sound and bursts crackers in time with its booms. */
+        let audioCtx, analyser, freqData, fireworkAudio, audioSource, showRunning = false, lastBeat = 0;
+
+        function ensureFireworkAudio() {
+            if (audioCtx) return;
+            try {
+                fireworkAudio = new Audio('/firework-show.mp3');
+                fireworkAudio.preload = 'auto';
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                audioSource = audioCtx.createMediaElementSource(fireworkAudio);
+                analyser = audioCtx.createAnalyser();
+                analyser.fftSize = 256;
+                freqData = new Uint8Array(analyser.frequencyBinCount);
+                audioSource.connect(analyser);
+                analyser.connect(audioCtx.destination);
+                fireworkAudio.addEventListener('ended', () => { showRunning = false; });
+            } catch (e) { /* audio unsupported — fireworks still work silently */ }
+        }
+
+        function audioReactiveLoop() {
+            if (!showRunning || !analyser) return;
+            analyser.getByteFrequencyData(freqData);
+            let bass = 0;
+            for (let i = 0; i < 10; i++) bass += freqData[i];
+            bass /= 10;
+            const now = performance.now();
+            if (bass > 135 && now - lastBeat > 150) {
+                lastBeat = now;
+                const bursts = bass > 205 ? 2 : 1;
+                for (let b = 0; b < bursts; b++) {
+                    const x = Math.random() * (width * 0.8) + width * 0.1;
+                    const y = Math.random() * (height * 0.55) + height * 0.08;
+                    createExplosion(x, y, Math.round(42 + (bass / 255) * 55));
+                }
+            }
+            requestAnimationFrame(audioReactiveLoop);
+        }
+
+        function triggerAutoFireworks() {
+            ensureFireworkAudio();
+            // One immediate launch burst
+            createExplosion(Math.random() * (width * 0.8) + width * 0.1, Math.random() * (height * 0.5) + height * 0.15, 70);
+            if (!fireworkAudio) return;
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            fireworkAudio.currentTime = 0;
+            fireworkAudio.play().then(() => {
+                if (!showRunning) { showRunning = true; lastBeat = 0; audioReactiveLoop(); }
+            }).catch(() => { /* autoplay blocked or load error */ });
+        }
+
+        /* -------------------------------------------------------------
+           2. WhatsApp Sharing — a branded Khetan Ajeya greeting
+        ------------------------------------------------------------- */
+        function shareMessage() {
+            const cardUrl = window.location.origin + window.location.pathname;
+            return `🪔 *Happy Diwali from Khetan Ajeya!* 🪔\n\nWishing you & your family a bright and prosperous Deepavali. ✨\n\nOpen your festive greeting 👉 ${cardUrl}\n\nKhetan Ajeya — Aluminium Windows & Doors\nhttps://www.khetanajeya.com/`;
+        }
+
+        function shareOnWhatsApp() {
+            window.open(`https://wa.me/?text=${encodeURIComponent(shareMessage())}`, '_blank', 'noopener');
+            createExplosion(window.innerWidth / 2, window.innerHeight / 2, 60);
+        }
+
+        function copyShareLink() {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = shareMessage();
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast("Greeting copied — paste it anywhere!");
+            } catch (err) {
+                showToast("Could not copy. Please try again.");
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.innerText = message;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
