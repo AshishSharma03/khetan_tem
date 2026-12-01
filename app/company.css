@@ -504,30 +504,74 @@ body:not(:has(main.studio)) :is(img,video){-webkit-user-drag:none;user-select:no
 .site-footer .brand-socials a:hover .social-icon{background:#087f7d;color:#fff}
 
 /* Story section — editorial layout: heading + film on top, story in two columns below. */
-.story-v2{display:block;overflow:visible;min-height:100vh;box-sizing:border-box;align-content:normal}
-.story-v2 .door-studio-top{display:flex;justify-content:space-between;align-items:center}
-.story-v2 .story-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:6%;align-items:center;padding:24px 0 22px}
-.story-v2 .story-head h2{font-size:clamp(38px,4.3vw,64px);line-height:1.04;letter-spacing:-2px;margin:0;grid-column:auto}
+.story-v2{display:flex;flex-direction:column;align-content:normal;overflow:hidden;height:100vh;min-height:560px;box-sizing:border-box;padding:22px 6% 24px}
+.story-v2 .door-studio-top{flex:none;display:flex;justify-content:space-between;align-items:center}
+.story-v2 .story-mid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6%;align-items:stretch;padding:20px 0}
+.story-v2 .story-prose{grid-column:1;min-height:0}
+.story-v2 .story-head{grid-column:2;min-height:0}
+.story-v2 .door-studio-index{flex:none}
+.story-v2 .story-head{display:flex;flex-direction:column;justify-content:center;gap:26px;padding:0}
+.story-v2 .story-head h2{font-size:clamp(34px,3.6vw,58px);line-height:1.05;letter-spacing:-2px;margin:0}
 .story-v2 .story-head h2 em{color:#087f7d;font-style:italic}
-.story-v2 .door-studio-film{position:relative;inset:auto;top:auto;right:auto;bottom:auto;width:100%;height:auto;aspect-ratio:16/8.2;max-height:244px;border-radius:10px;overflow:hidden;box-shadow:0 16px 42px #183c361c;background:#dce2da}
+.story-v2 .door-studio-film{position:relative;inset:auto;top:auto;right:auto;bottom:auto;width:100%;height:auto;aspect-ratio:16/10;max-height:300px;border-radius:12px;overflow:hidden;box-shadow:0 20px 48px #00000038;background:#dce2da}
 .story-v2 .door-studio-film::after{display:none}
 .story-v2 .door-studio-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:none}
 .story-v2 .door-studio-filmbar{position:absolute;inset:auto 0 0 0;left:0;padding:34px 18px 14px;background:linear-gradient(transparent,#0b242b80);display:flex;justify-content:space-between;align-items:center}
 .story-v2 .door-studio-filmbar>span{font-size:8px;letter-spacing:1.6px;color:#fff}
 .story-v2 .door-studio-filmbar button{display:none}
-.story-v2 .story-prose{border-top:1px solid #cbd7ce;padding-top:22px}
-.story-v2 .story-lead{font-size:clamp(18px,1.8vw,25px);line-height:1.38;color:#1c3a34;font-weight:500;letter-spacing:-.4px;margin:0 0 20px;max-width:30ch}
-.story-v2 .story-cols{columns:2;column-gap:52px}
-.story-v2 .story-cols p{font-size:13px;line-height:1.75;color:#53695d;margin:0 0 13px;break-inside:avoid;max-width:52ch}
+.story-v2 .story-prose{display:flex;flex-direction:column;min-height:0;overflow:hidden;padding-right:4%}
+.story-v2 .story-lead{font-size:clamp(17px,1.7vw,23px);line-height:1.4;color:#1c3a34;font-weight:500;letter-spacing:-.4px;margin:0 0 16px;max-width:38ch}
+.story-v2 .story-cols{max-width:none;flex:1;min-height:0;overflow-y:auto;padding-right:16px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#5fcabf66 transparent}
+.story-v2 .story-cols::-webkit-scrollbar{width:6px}
+.story-v2 .story-cols::-webkit-scrollbar-track{background:#ffffff0f;border-radius:3px}
+.story-v2 .story-cols::-webkit-scrollbar-thumb{background:#5fcabf55;border-radius:3px}
+.story-v2 .story-cols::-webkit-scrollbar-thumb:hover{background:#5fcabf99}
+.story-v2 .story-cols p{font-size:13.5px;line-height:1.8;color:#53695d;margin:0 0 14px;max-width:none}
 .story-v2 .story-cols p:last-child{margin-bottom:0}
 .story-v2 .story-sign{margin:20px 0 0;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#087f7d;font-weight:600}
 .story-v2 .story-prose>a{display:inline-flex;align-items:center;gap:28px;margin-top:20px;color:#087f7d;font-size:12px;padding-bottom:8px;border-bottom:1px solid #087f7d55}
-.story-v2 .door-studio-index{margin-top:22px;border-top:1px solid #cbd7ce;padding-top:22px}
+.story-v2 .door-studio-index{margin-top:16px;border-top:1px solid #cbd7ce;padding-top:16px;gap:20px}
+.story-v2 .door-studio-index a{padding:9px 0 11px}
+.story-v2 .door-studio-index a>span{font-size:14px}
 @media(max-width:820px){
- .story-v2{min-height:0}
- .story-v2 .story-head{grid-template-columns:1fr;gap:22px;padding:22px 0}
+ .story-v2{display:block;height:auto;min-height:0;overflow:visible}
+ .story-v2 .story-mid{display:flex;flex-direction:column;gap:26px;padding:18px 0}
+ .story-v2 .story-head{order:-1;gap:18px}
  .story-v2 .door-studio-film{max-height:230px}
  .story-v2 .story-lead{max-width:none}
- .story-v2 .story-cols{columns:1}
+ .story-v2 .story-prose{display:block;overflow:visible;padding-right:0}
+ .story-v2 .story-cols{max-width:none;flex:none;min-height:0;overflow:visible;padding-right:0}
  .story-v2 .story-cols p{max-width:none}
 }
+
+/* Story section — dark premium theme (content unchanged). */
+.story-v2{background:#0f2a28;color:#e9f1ec}
+.story-v2 .door-studio-top{color:#8fb3a6;border-bottom-color:#ffffff1f}
+.story-v2 .door-studio-top>span:last-child{color:#c7d8d0}
+.story-v2 .door-studio-top i{background:#5fcabf}
+.story-v2 .story-head h2{color:#f4f6f0}
+.story-v2 .story-head h2 em{color:#5fcabf}
+.story-v2 .door-studio-film{background:#17403c;box-shadow:0 20px 48px #00000047;border:1px solid #ffffff14}
+.story-v2 .story-prose{border-top-color:#ffffff1f}
+.story-v2 .story-lead{color:#f4f6f0}
+.story-v2 .story-cols p{color:#b6ccc3}
+.story-v2 .story-sign{color:#5fcabf}
+.story-v2 .story-prose>a{color:#7ad8cd;border-bottom-color:#7ad8cd55}
+.story-v2 .story-prose>a:hover{color:#9fe6dc}
+.story-v2 .door-studio-index{border-top-color:#ffffff1f}
+.story-v2 .door-studio-index>span{color:#8fb3a6}
+.story-v2 .door-studio-index a{color:#e9f1ec;border-bottom-color:#ffffff22}
+.story-v2 .door-studio-index small{color:#8fb3a6}
+.story-v2 .door-studio-index a:hover{color:#5fcabf}
+.story-v2 a:focus-visible,.story-v2 button:focus-visible{outline-color:#5fcabf}
+
+/* Story section — richer coloring and highlights. */
+.story-v2{background:radial-gradient(130% 90% at 84% 22%,#1b4b45 0%,rgba(16,43,41,0) 52%),radial-gradient(90% 70% at 8% 92%,#123733 0%,rgba(16,43,41,0) 55%),linear-gradient(180deg,#0f2a28 0%,#0b2321 100%)}
+.story-v2 .door-studio-top>span:last-child{color:#5fcabf;letter-spacing:2px}
+.story-v2 .story-head h2 em{background:linear-gradient(92deg,#6fd3c8,#9fe8de);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#6fd3c8}
+.story-v2 .story-lead{position:relative;padding-left:16px}
+.story-v2 .story-lead::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;border-radius:3px;background:linear-gradient(#5fcabf,#2f9a90)}
+.story-v2 .story-cols .yr{color:#6fd3c8;font-weight:600;letter-spacing:.2px}
+.story-v2 .door-studio-film{box-shadow:0 22px 50px #00000052,0 0 0 1px #5fcabf26;outline:1px solid #ffffff0a;outline-offset:6px}
+.story-v2 .story-sign{color:#6fd3c8}
+.story-v2 .door-studio-index a:hover>span{color:#6fd3c8}
