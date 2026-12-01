@@ -5,7 +5,7 @@ import {useRouter} from 'next/navigation';
 import type {Customer,Entry} from '../../lib/cms';
 import Popup,{formProblem,type PopupState} from '../components/Popup';
 const fresh=():Entry=>({id:'',kind:'blog',slug:'',title:'',excerpt:'',category:'Company',image:'/images/coastal.webp',date:new Date().toISOString().slice(0,10),published:false,body:''});
-const COLUMNS:[keyof Customer,string][]=[['company','Company Name'],['mobile','Mobile'],['altMobile','Alternate Mobile'],['email','Email'],['contactPerson','Contact Person'],['subType','Sub Type'],['gst','GST Number'],['pan','PAN Number'],['pincode','Pincode'],['city','City'],['address','Address']];
+const COLUMNS:[keyof Customer,string][]=[['company','Company Name'],['mobile','Mobile'],['email','Email'],['contactPerson','Contact Person'],['city','City'],['address','Address']];
 export default function Admin({loggedIn,initialEntries,initialCustomers,qrEnabled}:{loggedIn:boolean;initialEntries:Entry[];initialCustomers:Customer[];qrEnabled:boolean}){
  const [showPassword,setShowPassword]=useState(false);const [view,setView]=useState<'posts'|'customers'>('posts');
  const router=useRouter();const [post,setPost]=useState<Entry>(fresh);const [busy,setBusy]=useState(false);const [message,setMessage]=useState('');const [popup,setPopup]=useState<PopupState|null>(null);const [preview,setPreview]=useState(false);

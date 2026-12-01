@@ -4,7 +4,7 @@ import {Eye,EyeOff} from 'lucide-react';
 import {useRouter} from 'next/navigation';
 import type {Customer} from '../../lib/cms';
 import Popup,{formProblem,type PopupState} from '../components/Popup';
-const COLUMNS:[keyof Customer,string,string][]=[['company','Company Name','Company Name *'],['mobile','Mobile','Mobile *'],['altMobile','Alternate Mobile','Alternate Mobile'],['email','Email','Email'],['contactPerson','Contact Person','Contact Person'],['subType','Sub Type','Sub Type'],['gst','GST Number','GST Number'],['pan','PAN Number','PAN Number'],['pincode','Pincode','Pincode'],['city','City','City'],['address','Address','Address']];
+const COLUMNS:[keyof Customer,string,string][]=[['company','Company Name','Company Name *'],['mobile','Mobile','Mobile *'],['email','Email','Email'],['contactPerson','Contact Person','Contact Person'],['city','City','City'],['address','Address','Address']];
 const submitted=(c:Customer)=>new Date(c.createdAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
 const stamp=()=>new Date().toISOString().slice(0,10);
 function save(blob:Blob,name:string){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
