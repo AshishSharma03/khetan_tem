@@ -1,4 +1,25 @@
 'use client';
 import {useState} from 'react';
-import {products} from '../products';
-export default function Collection(){const [filter,setFilter]=useState('All');return <section className="web-collection"><div className="catalogue-filters" role="group" aria-label="Filter catalogue">{['All','Sliding','Casement'].map(f=><button key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f==='All'?'All systems':f}</button>)}<span>{products.filter(p=>filter==='All'||p.category===filter).length} SYSTEMS</span></div>{products.filter(p=>filter==='All'||p.category===filter).map(p=><article className="system-editorial" id={p.image} key={p.image}><div className="system-visual"><img src={`/images/${p.image}.webp`} alt={`${p.size}mm ${p.name} architectural inspiration`} loading="lazy"/><span>0{products.indexOf(p)+1} / AJEYA</span></div><div className="system-copy"><span className="editorial-kicker">{p.category.toUpperCase()} SYSTEM</span><h2><strong>{p.size}<small>mm</small></strong>{p.name}</h2><p>{p.text}</p><dl><div><dt>System series</dt><dd>{p.size}mm</dd></div><div><dt>Operation</dt><dd>{p.category}</dd></div><div><dt>Material</dt><dd>6063 T6 aluminium</dd></div><div><dt>Finishes</dt><dd>Anodized, powder coating, wood finish</dd></div></dl><a className="text-link" href="/contact">Discuss this system ↗</a></div><details className="technical-details"><summary>Explore technical specifications <span>＋</span></summary><p>Profile drawings, dimensions and glazing details for the {p.size}mm {p.name}.</p><img src={`/images/spec-${p.page}.png`} alt={`Technical drawings and specifications for ${p.size}mm ${p.name}`} loading="lazy"/></details></article>)}</section>}
+import {products, type Category} from '../products';
+const FILTERS: (Category | 'All')[] = ['All', 'Sliding', 'Casement', 'Sliding-Folding', 'Partition'];
+export default function Collection(){
+  const [filter, setFilter] = useState<Category | 'All'>('All');
+  const list = products.filter(p => filter === 'All' || p.category === filter);
+  return <section className="web-collection">
+    <div className="catalogue-filters" role="group" aria-label="Filter catalogue">
+      {FILTERS.map(f => <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'All' ? 'All systems' : f}</button>)}
+      <span>{list.length} SYSTEMS</span>
+    </div>
+    {list.map((p, i) => <article className="system-editorial" id={p.slug} key={p.slug}>
+      <div className="system-visual"><img src={`/images/${p.image}`} alt={`${p.series} ${p.type} by Khetan Ajeya`} loading="lazy"/><span>{String(i + 1).padStart(2, '0')} / AJEYA</span></div>
+      <div className="system-copy">
+        <span className="editorial-kicker">{p.category.toUpperCase()} SYSTEM</span>
+        <h2><strong>{p.series}</strong>{p.type}</h2>
+        <p>{p.text}</p>
+        <dl className="system-specs">{p.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <a className="text-link" href="/contact">Discuss this system ↗</a>
+      </div>
+      <details className="technical-details"><summary>View technical drawing <span>＋</span></summary><img src={`/catalogue/spec-${p.page}.png`} alt={`Technical specification drawing for the ${p.series} ${p.type}`} loading="lazy"/></details>
+    </article>)}
+  </section>;
+}
