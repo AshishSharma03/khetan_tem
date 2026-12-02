@@ -39,3 +39,22 @@
 
 /* System range cards link straight to that system in the catalogue. */
 a.product-card{display:block;color:inherit;text-decoration:none}
+
+/* Mobile: smaller THE SYSTEM RANGE cards so more than one shows and they aren't oversized. */
+@media(max-width:700px){
+ .marquee-track .product-card{flex-basis:56vw;width:56vw}
+ .marquee-track .product-image{aspect-ratio:.96}
+ .marquee-track{gap:12px}
+ .system-marquee{gap:14px}
+ .marquee-track .product-info h3{font-size:1.02rem}
+ .marquee-track .product-number{font-size:.72rem}
+}
+
+/* Mobile: THE SYSTEM RANGE keeps the two-direction auto-scroll AND is finger-swipeable.
+   JS (HomeClient) drives scrollLeft each frame and pauses while touched; CSS just makes the
+   rows natively scrollable. Duplicates stay for a seamless loop; no snap so motion is smooth. */
+@media(max-width:700px){
+ .marquee-track{animation:none!important;padding-inline:6vw}
+ .marquee-row{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;-webkit-mask-image:none;mask-image:none;scrollbar-width:none}
+ .marquee-row::-webkit-scrollbar{display:none}
+}
