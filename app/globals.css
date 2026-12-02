@@ -22,8 +22,8 @@
 
 /* System range: two auto-scrolling rows moving in opposite directions (left + right). */
 .collection-bar-right{display:flex;align-items:center;gap:16px}
-.system-marquee{display:flex;flex-direction:column;gap:22px;padding:2px 0}
-.marquee-row{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%)}
+.system-marquee{display:flex;flex-direction:column;gap:22px;padding:2px 0;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+.marquee-row{overflow:hidden}
 .marquee-track{display:flex;gap:24px;width:max-content;animation:sys-marquee 48s linear infinite;will-change:transform}
 .marquee-row.rev .marquee-track{animation-direction:reverse}
 .marquee-row:hover .marquee-track{animation-play-state:paused}
@@ -31,3 +31,6 @@
 @keyframes sys-marquee{from{transform:translateX(0)}to{transform:translateX(-33.333%)}}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}.marquee-row{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
 @media(max-width:700px){.marquee-track .product-card{flex-basis:78vw;width:78vw}.marquee-track{gap:14px;animation-duration:36s}}
+
+/* Allow full-bleed sections (system range) without a horizontal scrollbar. */
+html{overflow-x:clip}
