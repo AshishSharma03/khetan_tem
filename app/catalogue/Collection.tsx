@@ -17,9 +17,9 @@ export default function Collection(){
         <h2><strong>{p.series}</strong>{p.type}</h2>
         <p>{p.text}</p>
         <dl className="system-specs">{p.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        <a className="text-link" href="/contact">Discuss this system ↗</a>
+        <p className="system-tech-note">Detailed profiles and technical drawings are shared on request.</p>
+        <a className="text-link" href="/contact">Request technical details — let’s talk ↗</a>
       </div>
-      <details className="technical-details"><summary>View technical drawing <span>＋</span></summary><img src={`/catalogue/spec-${p.page}.png`} alt={`Technical specification drawing for the ${p.series} ${p.type}`} loading="lazy"/></details>
     </article>)}
   </section>;
 }

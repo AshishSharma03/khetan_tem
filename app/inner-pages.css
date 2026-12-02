@@ -14,3 +14,6 @@
 /* Catalogue: show the catalogue's own product renders on a soft panel. */
 .system-visual{background:linear-gradient(155deg,#eef1ea,#dde5db);display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden}
 .system-visual>img{width:100%;height:100%;object-fit:contain;border-radius:0}
+
+/* Catalogue: technical drawings are on request, not shown publicly. */
+.system-tech-note{font-size:12px;line-height:1.7;color:#7a8b82;font-style:italic;margin:20px 0 10px;max-width:46ch}
